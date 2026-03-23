@@ -1,5 +1,170 @@
-import { useState } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Play, Globe, Users, Video, ExternalLink, ChevronRight } from "lucide-react";
+
+/* ── Scroll Progress Bar ── */
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const el = document.documentElement;
+      const scrolled = el.scrollTop;
+      const total = el.scrollHeight - el.clientHeight;
+      setProgress(total > 0 ? (scrolled / total) * 100 : 0);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
+      <div
+        className="h-full transition-none"
+        style={{
+          width: `${progress}%`,
+          background: "linear-gradient(90deg, #00C6FF, #0072FF, #a78bfa)",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ── Animated Counter ── */
+function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
+  const [display, setDisplay] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const animated = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !animated.current) {
+          animated.current = true;
+          const duration = 1600;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const elapsed = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - elapsed, 3);
+            setDisplay(Math.round(eased * target));
+            if (elapsed < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <span ref={ref}>
+      {display.toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
+
+/* ── AnimatedNumberCustom (with display formatter) ── */
+function AnimatedNumberCustom({ target, display }: { target: number; display: (n: number) => string }) {
+  const [val, setVal] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const done = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !done.current) {
+          done.current = true;
+          const dur = 1600;
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min((now - t0) / dur, 1);
+            const e = 1 - Math.pow(1 - p, 3);
+            setVal(Math.round(e * target));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [target]);
+  return <span ref={ref}>{display(val)}</span>;
+}
+
+/* ── Market Filter Pills ── */
+function FilterPills({ options, active, onChange }: { options: string[]; active: string; onChange: (v: string) => void }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-2 mb-10">
+      {options.map((opt) => (
+        <button
+          key={opt}
+          onClick={() => onChange(opt)}
+          className="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200"
+          style={
+            active === opt
+              ? { background: "linear-gradient(135deg, #00C6FF, #0072FF)", color: "#fff", boxShadow: "0 0 20px rgba(0,198,255,0.3)" }
+              : { background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "hsl(var(--muted-foreground))" }
+          }
+        >
+          {opt}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ── Fade-in on scroll ── */
+function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(20px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ── Scrollspy active section ── */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const observers = ids.map((id) => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const obs = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) setActive(id); },
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      obs.observe(el);
+      return obs;
+    });
+    return () => observers.forEach((o) => o?.disconnect());
+  }, [ids]);
+  return active;
+}
 
 const streamers = [
   {
@@ -204,9 +369,17 @@ function StreamCard({ channel, name, flag, market }: { channel: string; name: st
   );
 }
 
+const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers"];
+const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Multi-GEO", "Romanian"];
+
 export default function Home() {
+  const activeSection = useActiveSection(NAV_SECTIONS);
+  const [streamerFilter, setStreamerFilter] = useState("All");
+  const [influencerFilter, setInfluencerFilter] = useState("All");
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <ScrollProgress />
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/75">
@@ -218,16 +391,27 @@ export default function Home() {
             <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-9 w-auto object-contain" />
           </div>
 
-          <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-            {["About", "Coverage", "Metrics", "Streams", "Streamers", "Influencers"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="hover:text-foreground transition-colors"
-              >
-                {item}
-              </a>
-            ))}
+          <div className="hidden md:flex items-center gap-7 text-sm">
+            {NAV_SECTIONS.map((id) => {
+              const label = id.charAt(0).toUpperCase() + id.slice(1);
+              const isActive = activeSection === id;
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="relative transition-colors"
+                  style={{ color: isActive ? "#fff" : "hsl(var(--muted-foreground))" }}
+                >
+                  {label}
+                  {isActive && (
+                    <span
+                      className="absolute -bottom-[21px] left-0 right-0 h-[2px] rounded-full"
+                      style={{ background: "linear-gradient(90deg, #00C6FF, #0072FF)" }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </div>
 
           <a
@@ -461,40 +645,51 @@ export default function Home() {
           {/* Big stat row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {[
-              { value: "7", label: "Streamers", sub: "In-house contracted talent" },
-              { value: "3.5K", label: "Kick Subscribers", sub: "Established platform audience" },
-              { value: "2.5K+", label: "Discord Members", sub: "Owned community" },
-              { value: "$40K", label: "Avg Deposits", sub: "Per 10 streams" },
-            ].map(({ value, label, sub }) => (
-              <div
-                key={label}
-                className="p-7 rounded-2xl text-center card-hover stat-glow"
-                style={{
-                  background: "linear-gradient(135deg, rgba(0,198,255,0.07) 0%, rgba(0,114,255,0.04) 100%)",
-                  border: "1px solid rgba(0,198,255,0.15)",
-                }}
-              >
-                <div className="text-4xl font-black gradient-text mb-1">{value}</div>
-                <div className="font-semibold text-sm mb-1">{label}</div>
-                <div className="text-xs text-muted-foreground">{sub}</div>
-              </div>
+              { prefix: "", target: 7, suffix: "", label: "Streamers", sub: "In-house contracted talent" },
+              { prefix: "", target: 3500, suffix: "K", label: "Kick Subscribers", sub: "Established platform audience", display: (n: number) => (n / 1000).toFixed(1) + "K" },
+              { prefix: "", target: 2500, suffix: "+", label: "Discord Members", sub: "Owned community", display: (n: number) => (n / 1000).toFixed(1) + "K+" },
+              { prefix: "$", target: 40, suffix: "K", label: "Avg Deposits", sub: "Per 10 streams" },
+            ].map(({ prefix, target, suffix, label, sub, display }) => (
+              <FadeIn key={label}>
+                <div
+                  className="p-7 rounded-2xl text-center card-hover stat-glow"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(0,198,255,0.07) 0%, rgba(0,114,255,0.04) 100%)",
+                    border: "1px solid rgba(0,198,255,0.15)",
+                  }}
+                >
+                  <div className="text-4xl font-black gradient-text mb-1">
+                    {display ? (
+                      <AnimatedNumberCustom target={target} display={display} />
+                    ) : (
+                      <>{prefix}<AnimatedNumber target={target} />{suffix}</>
+                    )}
+                  </div>
+                  <div className="font-semibold text-sm mb-1">{label}</div>
+                  <div className="text-xs text-muted-foreground">{sub}</div>
+                </div>
+              </FadeIn>
             ))}
           </div>
 
           {/* Influencer wide card */}
-          <div
-            className="p-8 rounded-2xl text-center card-hover"
-            style={{
-              background: "linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(99,102,241,0.04) 100%)",
-              border: "1px solid rgba(139,92,246,0.2)",
-            }}
-          >
-            <div className="text-5xl font-black mb-2" style={{ color: "#a78bfa" }}>1,000+</div>
-            <div className="font-semibold mb-1">Influencers</div>
-            <div className="text-sm text-muted-foreground max-w-md mx-auto">
-              A curated network of social media personalities available for guest appearances and cross-promotional activations.
+          <FadeIn>
+            <div
+              className="p-8 rounded-2xl text-center card-hover"
+              style={{
+                background: "linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(99,102,241,0.04) 100%)",
+                border: "1px solid rgba(139,92,246,0.2)",
+              }}
+            >
+              <div className="text-5xl font-black mb-2" style={{ color: "#a78bfa" }}>
+                <AnimatedNumber target={1000} suffix="+" />
+              </div>
+              <div className="font-semibold mb-1">Influencers</div>
+              <div className="text-sm text-muted-foreground max-w-md mx-auto">
+                A curated network of social media personalities available for guest appearances and cross-promotional activations.
+              </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -565,43 +760,49 @@ export default function Home() {
       {/* ── STREAMERS ── */}
       <section id="streamers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="section-tag mb-6">The Team</div>
-            <h2 className="text-4xl md:text-5xl font-black">
+            <h2 className="text-4xl md:text-5xl font-black mb-8">
               Meet the <span className="gradient-text">Streamers</span>
             </h2>
+            <FilterPills
+              options={["All", "Spanish", "English / Italian", "Multi-GEO"]}
+              active={streamerFilter}
+              onChange={setStreamerFilter}
+            />
           </div>
           <div className="grid md:grid-cols-2 gap-4">
-            {streamers.map((s) => (
-              <div
-                key={s.name}
-                className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-white/4 border border-white/8 flex items-center justify-center flex-shrink-0 text-xl">
-                    {s.flag}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-bold text-base">{s.name}</h3>
-                      <span className="text-xs text-muted-foreground">· Age {s.age}</span>
+            {streamers
+              .filter((s) => streamerFilter === "All" || s.market === streamerFilter)
+              .map((s, i) => (
+                <FadeIn key={s.name} delay={i * 80}>
+                  <div className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-white/4 border border-white/8 flex items-center justify-center flex-shrink-0 text-xl">
+                        {s.flag}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h3 className="font-bold text-base">{s.name}</h3>
+                          <span className="text-xs text-muted-foreground">· Age {s.age}</span>
+                        </div>
+                        <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
+                        <div className="flex items-center gap-4">
+                          <a href={s.instagram} target="_blank" rel="noopener noreferrer"
+                            className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                            Instagram <ExternalLink className="w-3 h-3" />
+                          </a>
+                          <a href={`https://kick.com/${s.kick}`} target="_blank" rel="noopener noreferrer"
+                            className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
+                            Kick <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                      </div>
                     </div>
-                    <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
-                    <div className="flex items-center gap-4">
-                      <a href={s.instagram} target="_blank" rel="noopener noreferrer"
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-                        Instagram <ExternalLink className="w-3 h-3" />
-                      </a>
-                      <a href={`https://kick.com/${s.kick}`} target="_blank" rel="noopener noreferrer"
-                        className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
-                        Kick <ExternalLink className="w-3 h-3" />
-                      </a>
-                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </FadeIn>
+              ))}
           </div>
         </div>
       </section>
@@ -611,44 +812,50 @@ export default function Home() {
       {/* ── INFLUENCERS ── */}
       <section id="influencers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="section-tag mb-6">Network</div>
-            <h2 className="text-4xl md:text-5xl font-black">
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
               1,000+ <span className="gradient-text">Influencers</span>
             </h2>
-            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
+            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
               A curated network of content creators available for guest appearances and activations. A selection below.
             </p>
+            <FilterPills
+              options={ALL_MARKETS}
+              active={influencerFilter}
+              onChange={setInfluencerFilter}
+            />
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {influencers.map((inf) => (
-              <div
-                key={inf.name}
-                className="p-5 rounded-2xl bg-card/60 border border-white/6 card-hover flex flex-col"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <span className="text-2xl">{inf.flag}</span>
-                  {inf.isStreamer && (
-                    <span className="kick-badge text-[10px] px-2 py-0.5 rounded-full">Streamer</span>
-                  )}
-                </div>
-                <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
-                <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
-                <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
-                <div className="flex items-center gap-3 mt-4">
-                  <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-                    Instagram <ExternalLink className="w-3 h-3" />
-                  </a>
-                  {inf.kick && (
-                    <a href={`https://kick.com/${inf.kick}`} target="_blank" rel="noopener noreferrer"
-                      className="kick-badge text-xs px-2 py-0.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
-                      Kick <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
+            {influencers
+              .filter((inf) => influencerFilter === "All" || inf.market === influencerFilter)
+              .map((inf, i) => (
+                <FadeIn key={inf.name} delay={i * 60}>
+                  <div className="p-5 rounded-2xl bg-card/60 border border-white/6 card-hover flex flex-col h-full">
+                    <div className="flex items-start justify-between mb-3">
+                      <span className="text-2xl">{inf.flag}</span>
+                      {inf.isStreamer && (
+                        <span className="kick-badge text-[10px] px-2 py-0.5 rounded-full">Streamer</span>
+                      )}
+                    </div>
+                    <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
+                    <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
+                    <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
+                    <div className="flex items-center gap-3 mt-4">
+                      <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
+                        className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                        Instagram <ExternalLink className="w-3 h-3" />
+                      </a>
+                      {inf.kick && (
+                        <a href={`https://kick.com/${inf.kick}`} target="_blank" rel="noopener noreferrer"
+                          className="kick-badge text-xs px-2 py-0.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
+                          Kick <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
           </div>
         </div>
       </section>
