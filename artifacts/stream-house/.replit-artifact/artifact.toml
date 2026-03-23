@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Stream House"
+version = "1.0.0"
+id = "artifacts/stream-house"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21092
+
+[services.development]
+run = "pnpm --filter @workspace/stream-house run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/stream-house", "run", "build" ]
+publicDir = "artifacts/stream-house/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21092"
+BASE_PATH = "/"
