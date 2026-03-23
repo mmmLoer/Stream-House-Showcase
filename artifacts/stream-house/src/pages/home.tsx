@@ -136,34 +136,53 @@ const videos = [
 
 function StreamCard({ channel, name, flag, market }: { channel: string; name: string; flag: string; market: string }) {
   const [loaded, setLoaded] = useState(false);
+  const kickUrl = `https://kick.com/${channel}`;
+  const embedUrl = `https://player.kick.com/${channel}?autoplay=true&muted=false`;
+
   return (
     <div className="rounded-2xl overflow-hidden border border-white/8 bg-card/60 backdrop-blur-sm card-hover flex flex-col">
-      <div className="relative aspect-video bg-black/60">
+      <div className="relative aspect-video bg-black">
         {!loaded ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-            <button
-              onClick={() => setLoaded(true)}
-              className="group flex flex-col items-center gap-2"
-            >
-              <div
-                className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110"
-                style={{ background: "linear-gradient(135deg, #53fc18, #22c55e)" }}
+          /* Entire thumbnail area is one big click target */
+          <button
+            onClick={() => setLoaded(true)}
+            className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 group"
+            style={{ background: "linear-gradient(135deg, #0a0e1a 0%, #111827 100%)" }}
+          >
+            {/* Streamer name top-left */}
+            <div className="absolute top-3 left-3 flex items-center gap-1.5">
+              <span className="text-base">{flag}</span>
+              <span className="text-xs font-semibold text-white/70">{name}</span>
+              <span
+                className="text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1"
+                style={{ background: "rgba(83,252,24,0.15)", color: "#53fc18", border: "1px solid rgba(83,252,24,0.3)" }}
               >
-                <Play className="w-6 h-6 text-black ml-0.5" />
-              </div>
-              <span className="text-xs text-white/40">Click to play</span>
-            </button>
-          </div>
+                KICK
+              </span>
+            </div>
+
+            {/* Play button */}
+            <div
+              className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-110 group-active:scale-95"
+              style={{ background: "linear-gradient(135deg, #53fc18, #22c55e)", boxShadow: "0 0 40px rgba(83,252,24,0.4)" }}
+            >
+              <Play className="w-7 h-7 text-black ml-1" />
+            </div>
+            <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">Tap to load stream</span>
+          </button>
         ) : (
           <iframe
-            src={`https://player.kick.com/${channel}`}
+            src={embedUrl}
             className="w-full h-full"
             allowFullScreen
-            allow="autoplay; encrypted-media"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
+            referrerPolicy="origin"
             title={name}
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           />
         )}
       </div>
+
       <div className="px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-base">{flag}</span>
@@ -173,12 +192,12 @@ function StreamCard({ channel, name, flag, market }: { channel: string; name: st
           </div>
         </div>
         <a
-          href={`https://kick.com/${channel}`}
+          href={kickUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity"
+          className="kick-badge text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:opacity-80 transition-opacity font-semibold"
         >
-          Kick <ExternalLink className="w-2.5 h-2.5" />
+          Watch on Kick <ExternalLink className="w-3 h-3" />
         </a>
       </div>
     </div>
