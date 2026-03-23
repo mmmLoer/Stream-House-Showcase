@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="120" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00C6FF"/>
-      <stop offset="100%" stop-color="#0057FF"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="40" rx="8" fill="url(#bg)"/>
-  <text x="14" y="28" font-family="Arial Black, Arial" font-weight="900" font-size="22" fill="white" letter-spacing="-1">1win</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 42" fill="none">
+  <!-- 1 -->
+  <text x="4" y="34" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="#1565c0">1</text>
+  <!-- win -->
+  <text x="30" y="34" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="#00bcd4">win</text>
+  <!-- dot above i -->
+  <circle cx="63" cy="6" r="4" fill="#00bcd4"/>
 </svg>
