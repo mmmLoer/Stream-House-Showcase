@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Play, Globe, Users, TrendingUp, Zap, ExternalLink } from "lucide-react";
+import { Play, Globe, Users, Video, ExternalLink, ChevronRight } from "lucide-react";
 
 const streamers = [
   {
     name: "Juanma Castillo",
     age: 21,
-    description: "Content creator specializing in fashion, beauty pageants, European landmarks, and lifestyle.",
+    description: "Content creator specialising in fashion, beauty pageants, European landmarks, and lifestyle.",
     instagram: "https://www.instagram.com/juanmacastilloo",
     kick: "juanmacastilloo",
     flag: "🇪🇸",
@@ -14,7 +14,7 @@ const streamers = [
   {
     name: "Manny Fresh",
     age: 25,
-    description: "Loves adrenaline-filled travel and bikes. Brings American culture to Italy. One track reached 100M views.",
+    description: "Adrenaline travel and bikes. Brings American culture to Italy. One track reached 100M views.",
     instagram: "https://www.instagram.com/manny_fresh",
     kick: "mannyfreshh",
     flag: "🇺🇸",
@@ -23,7 +23,7 @@ const streamers = [
   {
     name: "Christian Urena",
     age: 23,
-    description: "Social media creator who makes TikTok videos with his family and gym content.",
+    description: "Social media creator known for TikTok family content and gym lifestyle videos.",
     instagram: "https://www.instagram.com/uree23",
     kick: "christianurena",
     flag: "🇪🇸",
@@ -32,7 +32,7 @@ const streamers = [
   {
     name: "Yaya Sillaah",
     age: 20,
-    description: "Former football player, passionate about boxing and the gym. Creates hidden pranks and social experiments.",
+    description: "Former football player passionate about boxing and gym. Creates hidden pranks and social experiments.",
     instagram: "https://www.instagram.com/_.redboyyy",
     kick: "yayasillaah",
     flag: "🌍",
@@ -43,7 +43,7 @@ const streamers = [
 const influencers = [
   {
     name: "Mai Camelo",
-    description: "Content creator and streamer focused on online gaming and casinos, specializing in community building through live streams.",
+    description: "Content creator and streamer focused on online gaming and casinos, building community through live streams.",
     instagram: "https://www.instagram.com/ma.camelo",
     kick: "maicamelo",
     flag: "🇧🇷",
@@ -52,7 +52,7 @@ const influencers = [
   },
   {
     name: "Lux",
-    description: "550K+ Instagram subscribers. Avg 600+ concurrent viewers on stream. Travel and lifestyle content creator.",
+    description: "550K+ Instagram followers. Avg 600+ concurrent viewers on stream. Travel and lifestyle creator.",
     instagram: "https://www.instagram.com/lukabojovic23",
     kick: "lux27",
     flag: "🇷🇸",
@@ -75,7 +75,7 @@ const influencers = [
     kick: "feraru17cm",
     flag: "🇷🇴",
     market: "Romanian",
-    isStreamer: false,
+    isStreamer: true,
   },
   {
     name: "Barbie Food",
@@ -97,7 +97,7 @@ const influencers = [
   },
   {
     name: "Nadja Milijancevic",
-    description: "Serbian athlete & digital creator. Former junior World and European kickboxing champion, based in Belgrade.",
+    description: "Serbian athlete & digital creator. Former junior World and European kickboxing champion.",
     instagram: "https://www.instagram.com/nadja_milijancevic",
     kick: null,
     flag: "🇷🇸",
@@ -106,7 +106,7 @@ const influencers = [
   },
   {
     name: "Alessia Carlino",
-    description: "Italian-born digital creator with a strong personal brand across Instagram and other platforms.",
+    description: "Italian-born digital creator with a strong personal brand across Instagram.",
     instagram: "https://www.instagram.com/alessiacarlino",
     kick: null,
     flag: "🇮🇹",
@@ -116,15 +116,15 @@ const influencers = [
 ];
 
 const languages = [
-  { name: "English", description: "Main host and primary anchor market.", flag: "🇬🇧" },
-  { name: "Italian", description: "Localized entertainment and player communication.", flag: "🇮🇹" },
-  { name: "Spanish", description: "Access to Spanish-speaking audiences across Europe and Latin America.", flag: "🇪🇸" },
-  { name: "Portuguese", description: "Coverage for Portuguese-speaking communities.", flag: "🇵🇹" },
-  { name: "German", description: "Reach into DACH audiences.", flag: "🇩🇪" },
-  { name: "French", description: "Native-language content for French-speaking markets.", flag: "🇫🇷" },
+  { name: "English", flag: "🇬🇧", note: "Main host & anchor market" },
+  { name: "Italian", flag: "🇮🇹", note: "Localized entertainment" },
+  { name: "Spanish", flag: "🇪🇸", note: "Europe & Latin America" },
+  { name: "Portuguese", flag: "🇵🇹", note: "Portuguese-speaking communities" },
+  { name: "German", flag: "🇩🇪", note: "DACH region" },
+  { name: "French", flag: "🇫🇷", note: "French-speaking markets" },
 ];
 
-const allVideoEmbeds = [
+const videos = [
   { kick: "juanmacastilloo", name: "Juanma Castillo", flag: "🇪🇸", market: "Spanish" },
   { kick: "mannyfreshh", name: "Manny Fresh", flag: "🇺🇸", market: "English / Italian" },
   { kick: "christianurena", name: "Christian Urena", flag: "🇪🇸", market: "Spanish" },
@@ -134,39 +134,51 @@ const allVideoEmbeds = [
   { kick: "feraru17cm", name: "Feraru", flag: "🇷🇴", market: "Romanian" },
 ];
 
-function KickVideoEmbed({ channel, name, flag, market }: { channel: string; name: string; flag: string; market: string }) {
+function StreamCard({ channel, name, flag, market }: { channel: string; name: string; flag: string; market: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
-    <div className="rounded-2xl overflow-hidden border border-white/8 bg-card flex flex-col">
-      <div className="relative aspect-video bg-black flex-shrink-0">
+    <div className="rounded-2xl overflow-hidden border border-white/8 bg-card/60 backdrop-blur-sm card-hover flex flex-col">
+      <div className="relative aspect-video bg-black/60">
         {!loaded ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xl">{flag}</span>
-              <span className="text-white font-semibold text-sm">{name}</span>
-            </div>
-            <button onClick={() => setLoaded(true)} className="flex flex-col items-center gap-2 group">
-              <div className="w-12 h-12 rounded-full bg-[#53fc18]/90 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
-                <Play className="w-5 h-5 text-black ml-0.5" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+            <button
+              onClick={() => setLoaded(true)}
+              className="group flex flex-col items-center gap-2"
+            >
+              <div
+                className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110"
+                style={{ background: "linear-gradient(135deg, #53fc18, #22c55e)" }}
+              >
+                <Play className="w-6 h-6 text-black ml-0.5" />
               </div>
-              <span className="text-[11px] text-white/50">Click to load</span>
+              <span className="text-xs text-white/40">Click to play</span>
             </button>
           </div>
         ) : (
-          <iframe src={`https://player.kick.com/${channel}`} className="w-full h-full" allowFullScreen allow="autoplay; encrypted-media" title={name} />
+          <iframe
+            src={`https://player.kick.com/${channel}`}
+            className="w-full h-full"
+            allowFullScreen
+            allow="autoplay; encrypted-media"
+            title={name}
+          />
         )}
       </div>
       <div className="px-4 py-3 flex items-center justify-between">
-        <div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm">{flag}</span>
-            <span className="font-medium text-sm text-foreground">{name}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-base">{flag}</span>
+          <div>
+            <div className="font-semibold text-sm text-foreground">{name}</div>
+            <div className="text-xs text-muted-foreground">{market}</div>
           </div>
-          <span className="text-xs text-muted-foreground">{market}</span>
         </div>
-        <a href={`https://kick.com/${channel}`} target="_blank" rel="noopener noreferrer"
-          className="text-xs flex items-center gap-1 hover:underline" style={{ color: "#53fc18" }}>
-          Kick <ExternalLink className="w-3 h-3" />
+        <a
+          href={`https://kick.com/${channel}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity"
+        >
+          Kick <ExternalLink className="w-2.5 h-2.5" />
         </a>
       </div>
     </div>
@@ -175,89 +187,219 @@ function KickVideoEmbed({ channel, name, flag, market }: { channel: string; name
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
 
-      {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/80">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-          <img src="/partnership-logos.png" alt="1win × Daniel's Stream House" className="h-8 w-auto object-contain" />
-          <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-            <a href="#about" className="hover:text-foreground transition-colors">About</a>
-            <a href="#coverage" className="hover:text-foreground transition-colors">Coverage</a>
-            <a href="#metrics" className="hover:text-foreground transition-colors">Metrics</a>
-            <a href="#streamers" className="hover:text-foreground transition-colors">Streamers</a>
-            <a href="#influencers" className="hover:text-foreground transition-colors">Influencers</a>
-            <a href="#videos" className="hover:text-foreground transition-colors">Videos</a>
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/75">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          {/* Logo row */}
+          <div className="flex items-center gap-2">
+            <img
+              src="/1win-logo.png"
+              alt="1win"
+              className="h-7 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
+            <span className="gradient-text-gold font-bold text-base mx-1">×</span>
+            <img
+              src="/daniel-logo.png"
+              alt="Daniel's Stream House"
+              className="h-9 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
           </div>
-          <a href="#contact" className="px-4 py-2 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-80 bg-white/10 border border-white/10">
+
+          <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
+            {["About", "Coverage", "Metrics", "Streams", "Streamers", "Influencers"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="hover:text-foreground transition-colors"
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="#contact"
+            className="px-5 py-2 rounded-lg text-sm font-semibold text-white border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all"
+          >
             Contact
           </a>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-blue-600/8 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-600/6 rounded-full blur-3xl" />
+      {/* ── HERO ── */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        {/* Background glows */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <div className="hero-glow-1 absolute top-1/4 left-1/3 w-[700px] h-[700px] opacity-70" />
+          <div className="hero-glow-2 absolute bottom-1/4 right-1/3 w-[500px] h-[500px] opacity-60" />
+          <div className="hero-glow-3 absolute top-2/3 left-1/5 w-96 h-96 opacity-50" />
         </div>
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center gap-10">
-          {/* Big logo block */}
-          <img
-            src="/partnership-logos.png"
-            alt="1win × Daniel's Stream House"
-            className="w-full max-w-lg mx-auto object-contain"
-          />
 
+        {/* Subtle grid lines */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.025]"
+          style={{
+            backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "80px 80px",
+          }}
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center gap-8">
+
+          {/* Partnership badge */}
+          <div className="section-tag">
+            Exclusive / Non-Exclusive Streaming Partnership
+          </div>
+
+          {/* Logo display — no background box */}
+          <div className="flex items-center justify-center gap-6 md:gap-10 py-4">
+            <img
+              src="/1win-logo.png"
+              alt="1win"
+              className="h-16 md:h-24 w-auto object-contain drop-shadow-2xl"
+              style={{ mixBlendMode: "screen" }}
+            />
+            <span
+              className="text-4xl md:text-6xl font-black gradient-text-gold leading-none select-none"
+              style={{ textShadow: "0 0 40px rgba(234,179,8,0.4)" }}
+            >
+              ×
+            </span>
+            <img
+              src="/daniel-logo.png"
+              alt="Daniel's Stream House"
+              className="h-20 md:h-32 w-auto object-contain drop-shadow-2xl"
+              style={{ mixBlendMode: "screen" }}
+            />
+          </div>
+
+          {/* Headline */}
           <div>
-            <p className="text-muted-foreground text-lg mb-2">Exclusive / Non-Exclusive Streaming Partnership</p>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              A premium multi-language casino content network built to turn attention into players.
+            <h1 className="text-4xl md:text-6xl font-black leading-tight mb-4">
+              <span className="gradient-text">Daniel's Stream House</span>
+            </h1>
+            <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+              A premium multi-language casino content network with 7 contracted streamers across 6 key markets.
             </p>
           </div>
 
-          <div className="flex items-center gap-6 text-sm">
-            <a href="https://kick.com" target="_blank" rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground text-muted-foreground transition-colors">Kick</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground text-muted-foreground transition-colors">Instagram</a>
-            <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground text-muted-foreground transition-colors">Discord</a>
+          {/* Stats row */}
+          <div className="flex flex-wrap items-center justify-center gap-8 py-2">
+            {[
+              { value: "7", label: "Streamers" },
+              { value: "6", label: "Languages" },
+              { value: "1,000+", label: "Influencers" },
+              { value: "$40K", label: "Avg Deposits / 10 Streams" },
+            ].map(({ value, label }) => (
+              <div key={label} className="text-center">
+                <div className="text-2xl md:text-3xl font-black gradient-text">{value}</div>
+                <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
+              </div>
+            ))}
           </div>
+
+          {/* Social links */}
+          <div className="flex items-center gap-6 text-sm">
+            {[
+              { label: "Kick", href: "https://kick.com" },
+              { label: "Instagram", href: "https://instagram.com" },
+              { label: "Discord", href: "https://discord.com" },
+            ].map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+              >
+                {label} <ExternalLink className="w-3 h-3" />
+              </a>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <a
+            href="#about"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mt-2"
+          >
+            Scroll to explore <ChevronRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="py-24 px-6">
+      <div className="divider-line" />
+
+      {/* ── ABOUT ── */}
+      <section id="about" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Overview</div>
-              <h2 className="text-4xl font-bold mb-6 leading-tight">The casino stream market still lacks the fundamentals needed for reliable growth</h2>
-              <div className="space-y-4 mb-8">
+              <div className="section-tag mb-6">Overview</div>
+              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                One studio. Seven languages.<br />
+                <span className="gradient-text">Global reach.</span>
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                Daniel's Stream House operates as a unified multi-language casino content network — a single channel running contracted talent across the major European and international markets that matter most.
+              </p>
+              <div className="space-y-3">
                 {[
+                  "7 in-house contracted streamers",
                   "Consistent multi-GEO coverage",
-                  "Structured content formats",
-                  "Event-driven engagement",
-                  "Scalable acquisition systems",
+                  "Structured, event-driven content formats",
+                  "1,000+ influencer guest network",
+                  "2,500+ owned Discord community",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground flex-shrink-0" />
-                    <span className="text-muted-foreground">{item}</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
+                    <span className="text-sm text-muted-foreground">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+
+            <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Globe, title: "Multi-Language", desc: "Localized reach across key markets through native-language hosts" },
-                { icon: Zap, title: "Event-Driven", desc: "Recurring formats designed to create anticipation and repeat viewing" },
-                { icon: Users, title: "Influencer Network", desc: "Guest creators bring fresh audiences and social credibility" },
-                { icon: TrendingUp, title: "Acquisition Focus", desc: "Content built to convert attention into measurable player activity" },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="p-5 rounded-2xl bg-card border border-white/5">
+                {
+                  icon: Globe,
+                  title: "Multi-Language",
+                  desc: "Localized reach through native-language hosts across 6 GEOs",
+                  color: "rgba(0,198,255,0.1)",
+                  border: "rgba(0,198,255,0.2)",
+                },
+                {
+                  icon: Video,
+                  title: "Live Streaming",
+                  desc: "Event-driven formats that create anticipation and repeat viewing",
+                  color: "rgba(83,252,24,0.06)",
+                  border: "rgba(83,252,24,0.15)",
+                },
+                {
+                  icon: Users,
+                  title: "Influencer Network",
+                  desc: "Guest creators bring fresh audiences and social credibility",
+                  color: "rgba(139,92,246,0.08)",
+                  border: "rgba(139,92,246,0.2)",
+                },
+                {
+                  icon: Globe,
+                  title: "Owned Community",
+                  desc: "2,500+ member Discord for retention and activation",
+                  color: "rgba(234,179,8,0.06)",
+                  border: "rgba(234,179,8,0.15)",
+                },
+              ].map(({ icon: Icon, title, desc, color, border }) => (
+                <div
+                  key={title}
+                  className="p-5 rounded-2xl card-hover"
+                  style={{ background: color, border: `1px solid ${border}` }}
+                >
                   <Icon className="w-5 h-5 text-muted-foreground mb-3" />
-                  <h3 className="font-semibold mb-2 text-sm">{title}</h3>
+                  <h3 className="font-bold text-sm mb-2">{title}</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
                 </div>
               ))}
@@ -266,81 +408,139 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Coverage */}
-      <section id="coverage" className="py-24 px-6 bg-card/20">
+      <div className="divider-line" />
+
+      {/* ── COVERAGE ── */}
+      <section id="coverage" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Global Coverage</div>
-            <h2 className="text-4xl font-bold mb-4">7 in-house contracted streamers. One unified content engine.</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Daniel's Stream House operates as one unified channel with contracted talent across major European and international language segments.</p>
+            <div className="section-tag mb-6">Language Coverage</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              6 Languages. <span className="gradient-text">One Engine.</span>
+            </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {languages.map((lang) => (
-              <div key={lang.name} className="p-6 rounded-2xl bg-card border border-white/5">
-                <div className="text-3xl mb-3">{lang.flag}</div>
-                <h3 className="font-bold text-lg mb-1">{lang.name}</h3>
-                <p className="text-sm text-muted-foreground">{lang.description}</p>
+              <div
+                key={lang.name}
+                className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover text-center"
+              >
+                <div className="text-4xl mb-3">{lang.flag}</div>
+                <h3 className="font-bold text-base mb-1">{lang.name}</h3>
+                <p className="text-xs text-muted-foreground">{lang.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Metrics */}
-      <section id="metrics" className="py-24 px-6">
+      <div className="divider-line" />
+
+      {/* ── METRICS ── */}
+      <section id="metrics" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Current Metrics</div>
-            <h2 className="text-4xl font-bold">By the numbers</h2>
+            <div className="section-tag mb-6">Performance</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              By the <span className="gradient-text">numbers</span>
+            </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+          {/* Big stat row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {[
-              { value: "3.5K", label: "Kick Subscribers", sub: "Established and growing audience base." },
-              { value: "2.5K+", label: "Discord Community", sub: "Owned community for retention and activation." },
-              { value: "$40K", label: "Avg Deposits", sub: "Average deposits generated per 10 streams." },
+              { value: "7", label: "Streamers", sub: "In-house contracted talent" },
+              { value: "3.5K", label: "Kick Subscribers", sub: "Established platform audience" },
+              { value: "2.5K+", label: "Discord Members", sub: "Owned community" },
+              { value: "$40K", label: "Avg Deposits", sub: "Per 10 streams" },
             ].map(({ value, label, sub }) => (
-              <div key={label} className="p-8 rounded-2xl bg-card border border-white/5 text-center">
-                <div className="text-5xl font-bold mb-2 text-foreground">{value}</div>
-                <div className="font-semibold mb-1">{label}</div>
-                <div className="text-sm text-muted-foreground">{sub}</div>
+              <div
+                key={label}
+                className="p-7 rounded-2xl text-center card-hover stat-glow"
+                style={{
+                  background: "linear-gradient(135deg, rgba(0,198,255,0.07) 0%, rgba(0,114,255,0.04) 100%)",
+                  border: "1px solid rgba(0,198,255,0.15)",
+                }}
+              >
+                <div className="text-4xl font-black gradient-text mb-1">{value}</div>
+                <div className="font-semibold text-sm mb-1">{label}</div>
+                <div className="text-xs text-muted-foreground">{sub}</div>
               </div>
             ))}
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="p-8 rounded-2xl bg-card border border-white/5 text-center">
-              <div className="text-6xl font-bold mb-2">7</div>
-              <div className="text-xl font-semibold mb-1">Streamers</div>
-              <div className="text-sm text-muted-foreground">Multi-streamer ecosystem supporting scale.</div>
-            </div>
-            <div className="p-8 rounded-2xl bg-card border border-white/5 text-center">
-              <div className="text-6xl font-bold mb-2">1,000+</div>
-              <div className="text-xl font-semibold mb-1">Influencers</div>
-              <div className="text-sm text-muted-foreground">Influencer network available for guest appearances.</div>
+
+          {/* Influencer wide card */}
+          <div
+            className="p-8 rounded-2xl text-center card-hover"
+            style={{
+              background: "linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(99,102,241,0.04) 100%)",
+              border: "1px solid rgba(139,92,246,0.2)",
+            }}
+          >
+            <div className="text-5xl font-black mb-2" style={{ color: "#a78bfa" }}>1,000+</div>
+            <div className="font-semibold mb-1">Influencers</div>
+            <div className="text-sm text-muted-foreground max-w-md mx-auto">
+              A curated network of social media personalities available for guest appearances and cross-promotional activations.
             </div>
           </div>
         </div>
       </section>
 
-      {/* Founder */}
-      <section id="founder" className="py-24 px-6 bg-card/20">
-        <div className="max-w-4xl mx-auto">
+      <div className="divider-line" />
+
+      {/* ── STREAMS (middle of page) ── */}
+      <section id="streams" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Founder</div>
-            <h2 className="text-4xl font-bold">Daniel House Project</h2>
+            <div className="section-tag mb-6">Live Content</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              Watch the <span className="gradient-text">Streams</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
+              All 7 contracted streamers — live on Kick. Click any player to load.
+            </p>
           </div>
-          <div className="p-8 md:p-12 rounded-2xl bg-card border border-white/5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {videos.map((v) => (
+              <StreamCard key={v.kick} channel={v.kick} name={v.name} flag={v.flag} market={v.market} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
+      {/* ── FOUNDER ── */}
+      <section id="founder" className="py-28 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="section-tag mb-6">Founder</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              Behind the <span className="gradient-text">project</span>
+            </h2>
+          </div>
+          <div
+            className="p-8 md:p-12 rounded-3xl card-hover"
+            style={{
+              background: "linear-gradient(135deg, rgba(0,198,255,0.06) 0%, rgba(139,92,246,0.04) 100%)",
+              border: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
             <div className="flex flex-col md:flex-row gap-8 items-start">
-              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                <span className="text-xl font-bold text-muted-foreground">D</span>
+              <div
+                className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl font-black"
+                style={{ background: "rgba(0,198,255,0.1)", border: "1px solid rgba(0,198,255,0.2)", color: "#00C6FF" }}
+              >
+                D
               </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-1">Daniel-Levan Lev</h3>
-                <p className="text-sm text-muted-foreground mb-5">Founder, Daniel's House — Part of Just Rick Studio LTD</p>
-                <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
-                  <p>12 years of experience in the gaming industry — 10 years on the product side (platform development, UX, player behavior) and 2+ years in marketing focused on acquisition, influencer strategy, and growth systems.</p>
-                </div>
-                <blockquote className="mt-6 pl-4 border-l-2 border-white/10 italic text-muted-foreground text-sm">
-                  "Influencer marketing is shifting toward live formats, where authenticity and real-time interaction drive trust. As AI continues to dominate pre-recorded content, live engagement will become the most valuable form of influence."
+              <div className="flex-1">
+                <h3 className="text-2xl font-black mb-1">Daniel-Levan Lev</h3>
+                <p className="text-sm text-muted-foreground mb-6">Founder, Daniel's House · Just Rick Studio LTD</p>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                  12 years of experience in the gaming industry — 10 years on the product side (platform development, UX, player behaviour) and 2+ years in marketing focused on acquisition, influencer strategy, and growth systems.
+                </p>
+                <blockquote className="pl-4 border-l-2 text-muted-foreground text-sm italic leading-relaxed" style={{ borderColor: "rgba(0,198,255,0.3)" }}>
+                  "Influencer marketing is shifting toward live formats, where authenticity and real-time interaction drive trust. As AI dominates pre-recorded content, live engagement will become the most valuable form of influence."
                 </blockquote>
               </div>
             </div>
@@ -348,34 +548,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Streamers */}
-      <section id="streamers" className="py-24 px-6">
+      <div className="divider-line" />
+
+      {/* ── STREAMERS ── */}
+      <section id="streamers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Streamers</div>
-            <h2 className="text-4xl font-bold">The Team</h2>
+            <div className="section-tag mb-6">The Team</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              Meet the <span className="gradient-text">Streamers</span>
+            </h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid md:grid-cols-2 gap-4">
             {streamers.map((s) => (
-              <div key={s.name} className="p-6 rounded-2xl bg-card border border-white/5">
+              <div
+                key={s.name}
+                className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover"
+              >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0">
-                    <span className="text-xl">{s.flag}</span>
+                  <div className="w-12 h-12 rounded-xl bg-white/4 border border-white/8 flex items-center justify-center flex-shrink-0 text-xl">
+                    {s.flag}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-bold">{s.name}</h3>
-                      <span className="text-xs text-muted-foreground">Age {s.age}</span>
+                      <h3 className="font-bold text-base">{s.name}</h3>
+                      <span className="text-xs text-muted-foreground">· Age {s.age}</span>
                     </div>
-                    <div className="inline-block px-2 py-0.5 rounded bg-white/5 text-muted-foreground text-xs mb-3">{s.market}</div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
-                    <div className="flex items-center gap-3 mt-3">
+                    <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
+                    <div className="flex items-center gap-4">
                       <a href={s.instagram} target="_blank" rel="noopener noreferrer"
                         className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                         Instagram <ExternalLink className="w-3 h-3" />
                       </a>
                       <a href={`https://kick.com/${s.kick}`} target="_blank" rel="noopener noreferrer"
-                        className="text-xs flex items-center gap-1 hover:underline" style={{ color: "#53fc18" }}>
+                        className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
                         Kick <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
@@ -387,34 +594,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Influencers */}
-      <section id="influencers" className="py-24 px-6 bg-card/20">
+      <div className="divider-line" />
+
+      {/* ── INFLUENCERS ── */}
+      <section id="influencers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Network</div>
-            <h2 className="text-4xl font-bold">Influencers</h2>
-            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">We have more than 1,000 influencers in our network.</p>
+            <div className="section-tag mb-6">Network</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              1,000+ <span className="gradient-text">Influencers</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
+              A curated network of content creators available for guest appearances and activations. A selection below.
+            </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {influencers.map((inf) => (
-              <div key={inf.name} className="p-5 rounded-2xl bg-card border border-white/5">
-                <div className="flex items-center justify-between mb-2">
+              <div
+                key={inf.name}
+                className="p-5 rounded-2xl bg-card/60 border border-white/6 card-hover flex flex-col"
+              >
+                <div className="flex items-start justify-between mb-3">
                   <span className="text-2xl">{inf.flag}</span>
                   {inf.isStreamer && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-muted-foreground">Streamer</span>
+                    <span className="kick-badge text-[10px] px-2 py-0.5 rounded-full">Streamer</span>
                   )}
                 </div>
-                <h3 className="font-bold mb-0.5">{inf.name}</h3>
+                <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
                 <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{inf.description}</p>
-                <div className="flex items-center gap-3 mt-3">
+                <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
+                <div className="flex items-center gap-3 mt-4">
                   <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
                     className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                     Instagram <ExternalLink className="w-3 h-3" />
                   </a>
                   {inf.kick && (
                     <a href={`https://kick.com/${inf.kick}`} target="_blank" rel="noopener noreferrer"
-                      className="text-xs flex items-center gap-1 hover:underline" style={{ color: "#53fc18" }}>
+                      className="kick-badge text-xs px-2 py-0.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
                       Kick <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
@@ -425,34 +641,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Videos */}
-      <section id="videos" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-sm font-semibold uppercase tracking-widest mb-4 text-muted-foreground">Live Content</div>
-            <h2 className="text-4xl font-bold">Streams</h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {allVideoEmbeds.map((v) => (
-              <KickVideoEmbed key={v.kick} channel={v.kick} name={v.name} flag={v.flag} market={v.market} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="divider-line" />
 
-      {/* Contact */}
-      <section id="contact" className="py-24 px-6 bg-card/20">
+      {/* ── CONTACT ── */}
+      <section id="contact" className="py-28 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <img src="/partnership-logos.png" alt="1win × Daniel's Stream House" className="h-20 mx-auto mb-10 object-contain" />
-          <h2 className="text-3xl font-bold mb-4">Exclusive / Non-Exclusive Streaming Partnership</h2>
-          <p className="text-muted-foreground mb-10 leading-relaxed">
-            For partnership inquiries, reach out directly.
+          {/* Logo mark */}
+          <div className="flex items-center justify-center gap-5 mb-10">
+            <img
+              src="/1win-logo.png"
+              alt="1win"
+              className="h-12 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
+            <span className="gradient-text-gold text-3xl font-black">×</span>
+            <img
+              src="/daniel-logo.png"
+              alt="Daniel's Stream House"
+              className="h-16 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-black mb-4">
+            Let's build something <span className="gradient-text">together</span>
+          </h2>
+          <p className="text-muted-foreground mb-10 leading-relaxed max-w-lg mx-auto">
+            Reach out directly to discuss the partnership structure that fits your goals.
           </p>
           <a
             href="mailto:partnerships@danielshouse.com"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold bg-white text-black hover:bg-white/90 transition-opacity text-sm"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:opacity-90"
+            style={{ background: "linear-gradient(135deg, #00C6FF, #0072FF)", color: "white" }}
           >
-            Get in Touch
+            Get in Touch <ExternalLink className="w-4 h-4" />
           </a>
         </div>
       </section>
@@ -460,7 +682,21 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <img src="/partnership-logos.png" alt="1win × Daniel's Stream House" className="h-6 w-auto object-contain" />
+          <div className="flex items-center gap-3">
+            <img
+              src="/1win-logo.png"
+              alt="1win"
+              className="h-5 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
+            <span className="gradient-text-gold font-bold">×</span>
+            <img
+              src="/daniel-logo.png"
+              alt="Daniel's Stream House"
+              className="h-7 w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
+          </div>
           <span>© 2025 Just Rick Studio LTD. All rights reserved.</span>
         </div>
       </footer>
