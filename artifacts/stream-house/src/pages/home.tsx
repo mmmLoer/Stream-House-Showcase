@@ -2,28 +2,11 @@ import { useState } from "react";
 import { Play, Globe, Users, TrendingUp, Zap, ExternalLink } from "lucide-react";
 
 function OneWinLogo({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ow-grad" x1="0" y1="0" x2="80" y2="28" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00C6FF" />
-          <stop offset="100%" stopColor="#0072FF" />
-        </linearGradient>
-      </defs>
-      <rect width="80" height="28" rx="6" fill="url(#ow-grad)" />
-      <text x="9" y="20" fontFamily="Arial Black, Arial" fontWeight="900" fontSize="16" fill="white" letterSpacing="-0.5">1win</text>
-    </svg>
-  );
+  return <img src="/1win-logo.svg" alt="1win" className={className} />;
 }
 
 function JustRickLogo({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 96 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="96" height="28" rx="6" fill="#1a1a2e" stroke="rgba(139,92,246,0.5)" strokeWidth="1" />
-      <text x="8" y="12" fontFamily="Arial" fontWeight="700" fontSize="7" fill="rgba(139,92,246,0.8)" letterSpacing="2">JUST RICK</text>
-      <text x="8" y="22" fontFamily="Arial" fontWeight="400" fontSize="7" fill="rgba(255,255,255,0.5)" letterSpacing="1">STUDIO LTD</text>
-    </svg>
-  );
+  return <img src="/justrick-logo.svg" alt="Just Rick Studio LTD" className={className} />;
 }
 
 const streamers = [
