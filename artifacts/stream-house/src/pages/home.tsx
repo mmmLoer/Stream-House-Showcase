@@ -194,7 +194,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo row */}
           <div className="flex items-center gap-2">
-            <img src="/1win-logo.svg" alt="1win" className="h-7 w-auto object-contain" />
+            <img src="/1win-logo.png" alt="1win" className="h-7 w-auto object-contain" />
             <span className="gradient-text-gold font-bold text-base mx-1">×</span>
             <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-9 w-auto object-contain" />
           </div>
@@ -248,7 +248,7 @@ export default function Home() {
           {/* Logo display */}
           <div className="flex items-center justify-center gap-4 md:gap-10 py-4 w-full">
             <img
-              src="/1win-logo.svg"
+              src="/1win-logo.png"
               alt="1win"
               className="object-contain drop-shadow-2xl flex-shrink-0"
               style={{ height: "clamp(48px, 10vw, 96px)", maxWidth: "38%" }}
@@ -641,7 +641,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto text-center">
           {/* Logo mark */}
           <div className="flex items-center justify-center gap-5 mb-10">
-            <img src="/1win-logo.svg" alt="1win" className="h-12 w-auto object-contain" />
+            <img src="/1win-logo.png" alt="1win" className="h-12 w-auto object-contain" />
             <span className="gradient-text-gold text-3xl font-black">×</span>
             <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-16 w-auto object-contain" />
           </div>
@@ -666,7 +666,7 @@ export default function Home() {
       <footer className="border-t border-white/5 py-8 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex items-center gap-3">
-            <img src="/1win-logo.svg" alt="1win" className="h-5 w-auto object-contain" />
+            <img src="/1win-logo.png" alt="1win" className="h-5 w-auto object-contain" />
             <span className="gradient-text-gold font-bold">×</span>
             <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-7 w-auto object-contain" />
           </div>
