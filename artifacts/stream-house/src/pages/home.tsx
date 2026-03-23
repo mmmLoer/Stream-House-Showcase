@@ -768,59 +768,152 @@ export default function Home() {
       <section id="metrics" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="section-tag mb-6">Performance</div>
-            <h2 className="text-4xl md:text-5xl font-black">
-              By the <span className="gradient-text">numbers</span>
+            <div className="section-tag mb-6">Verified Performance</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Real results. <span className="gradient-text">Real data.</span>
             </h2>
+            {/* Period badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono mt-2"
+              style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.15)", color: "#00C6FF" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00C6FF] animate-pulse inline-block" />
+              Feb 22 – Mar 23, 2026 · 92 campaigns tracked · Affiliate platform verified
+            </div>
           </div>
 
-          {/* Big stat row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          {/* Top KPIs — 4 cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {[
-              { prefix: "", target: 7, suffix: "", label: "Streamers", sub: "In-house contracted talent" },
-              { prefix: "", target: 3500, suffix: "K", label: "Kick Subscribers", sub: "Established platform audience", display: (n: number) => (n / 1000).toFixed(1) + "K" },
-              { prefix: "", target: 2500, suffix: "+", label: "Discord Members", sub: "Owned community", display: (n: number) => (n / 1000).toFixed(1) + "K+" },
-              { prefix: "$", target: 40, suffix: "K", label: "Avg Deposits", sub: "Per 10 streams" },
-            ].map(({ prefix, target, suffix, label, sub, display }) => (
+              { value: "€688K", animated: true, target: 688, prefix: "€", suffix: "K", label: "Total Deposits", sub: "30-day period", color: "#00C6FF" },
+              { value: "74.7%", animated: false, target: 0, prefix: "", suffix: "", label: "Peak Conv. Rate", sub: "Regs ÷ unique visitors", color: "#a78bfa" },
+              { value: "536", animated: true, target: 536, prefix: "", suffix: "", label: "Peak FTDs", sub: "First-time depositors, single campaign", color: "#53fc18" },
+              { value: "92", animated: true, target: 92, prefix: "", suffix: "", label: "Campaigns Tracked", sub: "Active period", color: "#f59e0b" },
+            ].map(({ value, animated, target, prefix, suffix, label, sub, color }) => (
               <FadeIn key={label}>
                 <TiltCard>
-                <div
-                  className="p-7 rounded-2xl text-center card-hover stat-glow"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(0,198,255,0.07) 0%, rgba(0,114,255,0.04) 100%)",
-                    border: "1px solid rgba(0,198,255,0.15)",
-                  }}
-                >
-                  <div className="text-4xl font-black gradient-text mb-1">
-                    {display ? (
-                      <AnimatedNumberCustom target={target} display={display} />
-                    ) : (
-                      <>{prefix}<AnimatedNumber target={target} />{suffix}</>
-                    )}
+                  <div
+                    className="p-6 rounded-2xl text-center card-hover h-full"
+                    style={{
+                      background: `linear-gradient(135deg, ${color}11 0%, ${color}05 100%)`,
+                      border: `1px solid ${color}28`,
+                    }}
+                  >
+                    <div className="text-4xl md:text-5xl font-black mb-2" style={{ color }}>
+                      {animated && target !== undefined
+                        ? <>{prefix}<AnimatedNumber target={target} />{suffix}</>
+                        : value}
+                    </div>
+                    <div className="font-bold text-sm mb-1">{label}</div>
+                    <div className="text-xs text-muted-foreground">{sub}</div>
                   </div>
-                  <div className="font-semibold text-sm mb-1">{label}</div>
-                  <div className="text-xs text-muted-foreground">{sub}</div>
-                </div>
                 </TiltCard>
               </FadeIn>
             ))}
           </div>
 
-          {/* Influencer wide card */}
+          {/* Secondary KPIs — 3 wide cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            {[
+              { value: "€141.98", label: "Highest Avg. Deposit", sub: "Per player, Campaign #50795", color: "#f59e0b" },
+              { value: "49% / 71%", label: "Player Retention", sub: "2nd-deposit rate / 3rd-deposit rate", color: "#a78bfa" },
+              { value: "€54,438", label: "Top Campaign Deposits", sub: "74.7% CR · 387 FTDs · Campaign #50794", color: "#00C6FF" },
+            ].map(({ value, label, sub, color }) => (
+              <FadeIn key={label}>
+                <TiltCard>
+                  <div
+                    className="p-6 rounded-2xl text-center card-hover h-full"
+                    style={{
+                      background: `linear-gradient(135deg, ${color}0d 0%, transparent 100%)`,
+                      border: `1px solid ${color}1f`,
+                    }}
+                  >
+                    <div className="text-2xl md:text-3xl font-black mb-1" style={{ color }}>{value}</div>
+                    <div className="font-semibold text-sm mb-1">{label}</div>
+                    <div className="text-xs text-muted-foreground">{sub}</div>
+                  </div>
+                </TiltCard>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Campaign Performance Table */}
           <FadeIn>
-            <div
-              className="p-8 rounded-2xl text-center card-hover"
-              style={{
-                background: "linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(99,102,241,0.04) 100%)",
-                border: "1px solid rgba(139,92,246,0.2)",
-              }}
-            >
-              <div className="text-5xl font-black mb-2" style={{ color: "#a78bfa" }}>
-                <AnimatedNumber target={1000} suffix="+" />
+            <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+              {/* Table header */}
+              <div className="px-5 py-4 flex items-center justify-between"
+                style={{ background: "linear-gradient(90deg, rgba(0,198,255,0.08), rgba(0,114,255,0.04))", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                <div>
+                  <span className="font-bold text-sm text-white">Top Campaign Breakdown</span>
+                  <span className="text-xs text-muted-foreground ml-3">Feb 22 – Mar 23, 2026</span>
+                </div>
+                <span className="text-xs px-2.5 py-1 rounded-full font-semibold"
+                  style={{ background: "rgba(0,198,255,0.1)", border: "1px solid rgba(0,198,255,0.2)", color: "#00C6FF" }}>
+                  Verified data
+                </span>
               </div>
-              <div className="font-semibold mb-1">Influencers</div>
-              <div className="text-sm text-muted-foreground max-w-md mx-auto">
-                A curated network of social media personalities available for guest appearances and cross-promotional activations.
+
+              {/* Column headings */}
+              <div className="grid text-[10px] font-bold uppercase tracking-widest text-muted-foreground px-5 py-3"
+                style={{ gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px", background: "rgba(255,255,255,0.02)", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+                <span>Campaign</span>
+                <span>Unique Visitors</span>
+                <span>Registrations</span>
+                <span>Conv. Rate</span>
+                <span>FTDs</span>
+                <span>Total Deposits</span>
+                <span>2DR</span>
+                <span>3DR</span>
+              </div>
+
+              {/* Rows */}
+              {[
+                { id: "#50794", uniqs: "4,118", regs: "3,078", cr: "74.7%", ftd: "387", deps: "€54,438", dr2: "49%", dr3: "71%", highlight: true },
+                { id: "#50795", uniqs: "577", regs: "53", cr: "9.1%", ftd: "37", deps: "€47,382", dr2: "—", dr3: "—", highlight: false },
+                { id: "#50892", uniqs: "5,961", regs: "538", cr: "28.6%", ftd: "536", deps: "€35,836", dr2: "26%", dr3: "40%", highlight: false },
+                { id: "#50797", uniqs: "2,150", regs: "612", cr: "22.4%", ftd: "107", deps: "€3,160", dr2: "43%", dr3: "60%", highlight: false },
+                { id: "#50796", uniqs: "55", regs: "35", cr: "63.6%", ftd: "32", deps: "€4,449", dr2: "—", dr3: "—", highlight: false },
+              ].map((row, i) => (
+                <div
+                  key={row.id}
+                  className="grid items-center px-5 py-3.5 text-sm transition-colors hover:bg-white/[0.03]"
+                  style={{
+                    gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px",
+                    borderBottom: i < 4 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                    background: row.highlight ? "linear-gradient(90deg, rgba(0,198,255,0.05), transparent)" : undefined,
+                  }}
+                >
+                  <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>
+                    {row.id}
+                    {row.highlight && <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full align-middle" style={{ background: "rgba(0,198,255,0.15)", color: "#00C6FF" }}>BEST</span>}
+                  </span>
+                  <span className="text-sm">{row.uniqs}</span>
+                  <span className="text-sm">{row.regs}</span>
+                  <span className="font-bold text-sm" style={{ color: parseFloat(row.cr) > 50 ? "#53fc18" : parseFloat(row.cr) > 20 ? "#00C6FF" : "hsl(var(--foreground))" }}>
+                    {row.cr}
+                  </span>
+                  <span className="text-sm">{row.ftd}</span>
+                  <span className="font-bold text-sm gradient-text">{row.deps}</span>
+                  <span className="text-xs text-muted-foreground">{row.dr2}</span>
+                  <span className="text-xs text-muted-foreground">{row.dr3}</span>
+                </div>
+              ))}
+
+              {/* Totals row */}
+              <div
+                className="grid items-center px-5 py-4 text-sm"
+                style={{
+                  gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px",
+                  background: "linear-gradient(90deg, rgba(0,198,255,0.06), rgba(139,92,246,0.04))",
+                  borderTop: "1px solid rgba(0,198,255,0.15)",
+                }}
+              >
+                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span>
+                <span className="text-muted-foreground text-xs">—</span>
+                <span className="text-muted-foreground text-xs">—</span>
+                <span className="text-muted-foreground text-xs">—</span>
+                <span className="text-muted-foreground text-xs">—</span>
+                <span className="font-black text-base gradient-text">€688,887</span>
+                <span className="text-muted-foreground text-xs">—</span>
+                <span className="text-muted-foreground text-xs">—</span>
               </div>
             </div>
           </FadeIn>
