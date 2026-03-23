@@ -837,83 +837,108 @@ export default function Home() {
 
           {/* Campaign Performance Table */}
           <FadeIn>
-            <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
-              {/* Table header */}
-              <div className="px-5 py-4 flex items-center justify-between"
-                style={{ background: "linear-gradient(90deg, rgba(0,198,255,0.08), rgba(0,114,255,0.04))", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+            <div className="rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.07)", overflow: "hidden" }}>
+              {/* Title bar — always visible, never scrolls */}
+              <div
+                className="px-5 py-4 flex items-center justify-between flex-wrap gap-2"
+                style={{ background: "linear-gradient(90deg, rgba(0,198,255,0.08), rgba(0,114,255,0.04))", borderBottom: "1px solid rgba(255,255,255,0.06)" }}
+              >
                 <div>
                   <span className="font-bold text-sm text-white">Top Campaign Breakdown</span>
                   <span className="text-xs text-muted-foreground ml-3">Feb 22 – Mar 23, 2026</span>
                 </div>
-                <span className="text-xs px-2.5 py-1 rounded-full font-semibold"
-                  style={{ background: "rgba(0,198,255,0.1)", border: "1px solid rgba(0,198,255,0.2)", color: "#00C6FF" }}>
-                  Verified data
+                <span
+                  className="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap"
+                  style={{ background: "rgba(0,198,255,0.1)", border: "1px solid rgba(0,198,255,0.2)", color: "#00C6FF" }}
+                >
+                  ✓ Verified data
                 </span>
               </div>
 
-              {/* Column headings */}
-              <div className="grid text-[10px] font-bold uppercase tracking-widest text-muted-foreground px-5 py-3"
-                style={{ gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px", background: "rgba(255,255,255,0.02)", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-                <span>Campaign</span>
-                <span>Unique Visitors</span>
-                <span>Registrations</span>
-                <span>Conv. Rate</span>
-                <span>FTDs</span>
-                <span>Total Deposits</span>
-                <span>2DR</span>
-                <span>3DR</span>
+              {/* Scrollable table area */}
+              <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+                <table style={{ width: "100%", minWidth: 660, borderCollapse: "collapse" }}>
+                  <thead>
+                    <tr style={{ background: "rgba(255,255,255,0.02)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                      {["Campaign", "Visitors", "Regs", "Conv. Rate", "FTDs", "Deposits", "2DR", "3DR"].map((h) => (
+                        <th
+                          key={h}
+                          className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground"
+                          style={{ padding: "10px 14px", whiteSpace: "nowrap" }}
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { id: "#50794", uniqs: "4,118", regs: "3,078", cr: "74.7%", ftd: "387", deps: "€54,438", dr2: "49%", dr3: "71%", highlight: true },
+                      { id: "#50795", uniqs: "577",   regs: "53",    cr: "9.1%",  ftd: "37",  deps: "€47,382", dr2: "—",   dr3: "—",   highlight: false },
+                      { id: "#50892", uniqs: "5,961", regs: "538",   cr: "28.6%", ftd: "536", deps: "€35,836", dr2: "26%", dr3: "40%", highlight: false },
+                      { id: "#50797", uniqs: "2,150", regs: "612",   cr: "22.4%", ftd: "107", deps: "€3,160",  dr2: "43%", dr3: "60%", highlight: false },
+                      { id: "#50796", uniqs: "55",    regs: "35",    cr: "63.6%", ftd: "32",  deps: "€4,449",  dr2: "—",   dr3: "—",   highlight: false },
+                    ].map((row, i, arr) => (
+                      <tr
+                        key={row.id}
+                        style={{
+                          borderBottom: i < arr.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                          background: row.highlight ? "linear-gradient(90deg, rgba(0,198,255,0.06), transparent)" : undefined,
+                          transition: "background 0.15s",
+                        }}
+                        onMouseEnter={(e) => { if (!row.highlight) (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"; }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = row.highlight ? "linear-gradient(90deg, rgba(0,198,255,0.06), transparent)" : ""; }}
+                      >
+                        {/* Campaign ID */}
+                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
+                          <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>
+                            {row.id}
+                          </span>
+                          {row.highlight && (
+                            <span className="ml-2 text-[9px] px-1.5 py-0.5 rounded-full font-bold align-middle"
+                              style={{ background: "rgba(0,198,255,0.18)", color: "#00C6FF" }}>
+                              BEST
+                            </span>
+                          )}
+                        </td>
+                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.uniqs}</td>
+                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.regs}</td>
+                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
+                          <span className="font-bold text-sm" style={{
+                            color: parseFloat(row.cr) > 50 ? "#53fc18" : parseFloat(row.cr) > 20 ? "#00C6FF" : "hsl(var(--foreground))"
+                          }}>{row.cr}</span>
+                        </td>
+                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.ftd}</td>
+                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
+                          <span className="font-bold text-sm gradient-text">{row.deps}</span>
+                        </td>
+                        <td className="text-xs text-muted-foreground" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.dr2}</td>
+                        <td className="text-xs text-muted-foreground" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.dr3}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr style={{ background: "linear-gradient(90deg, rgba(0,198,255,0.06), rgba(139,92,246,0.04))", borderTop: "1px solid rgba(0,198,255,0.18)" }}>
+                      <td style={{ padding: "14px" }}>
+                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span>
+                      </td>
+                      <td colSpan={4} style={{ padding: "14px" }}>
+                        <span className="text-xs text-muted-foreground">All campaigns · Feb 22 – Mar 23, 2026</span>
+                      </td>
+                      <td style={{ padding: "14px", whiteSpace: "nowrap" }}>
+                        <span className="font-black text-lg gradient-text">€688,887</span>
+                      </td>
+                      <td colSpan={2} style={{ padding: "14px" }} />
+                    </tr>
+                  </tfoot>
+                </table>
               </div>
 
-              {/* Rows */}
-              {[
-                { id: "#50794", uniqs: "4,118", regs: "3,078", cr: "74.7%", ftd: "387", deps: "€54,438", dr2: "49%", dr3: "71%", highlight: true },
-                { id: "#50795", uniqs: "577", regs: "53", cr: "9.1%", ftd: "37", deps: "€47,382", dr2: "—", dr3: "—", highlight: false },
-                { id: "#50892", uniqs: "5,961", regs: "538", cr: "28.6%", ftd: "536", deps: "€35,836", dr2: "26%", dr3: "40%", highlight: false },
-                { id: "#50797", uniqs: "2,150", regs: "612", cr: "22.4%", ftd: "107", deps: "€3,160", dr2: "43%", dr3: "60%", highlight: false },
-                { id: "#50796", uniqs: "55", regs: "35", cr: "63.6%", ftd: "32", deps: "€4,449", dr2: "—", dr3: "—", highlight: false },
-              ].map((row, i) => (
-                <div
-                  key={row.id}
-                  className="grid items-center px-5 py-3.5 text-sm transition-colors hover:bg-white/[0.03]"
-                  style={{
-                    gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px",
-                    borderBottom: i < 4 ? "1px solid rgba(255,255,255,0.04)" : "none",
-                    background: row.highlight ? "linear-gradient(90deg, rgba(0,198,255,0.05), transparent)" : undefined,
-                  }}
-                >
-                  <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>
-                    {row.id}
-                    {row.highlight && <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full align-middle" style={{ background: "rgba(0,198,255,0.15)", color: "#00C6FF" }}>BEST</span>}
-                  </span>
-                  <span className="text-sm">{row.uniqs}</span>
-                  <span className="text-sm">{row.regs}</span>
-                  <span className="font-bold text-sm" style={{ color: parseFloat(row.cr) > 50 ? "#53fc18" : parseFloat(row.cr) > 20 ? "#00C6FF" : "hsl(var(--foreground))" }}>
-                    {row.cr}
-                  </span>
-                  <span className="text-sm">{row.ftd}</span>
-                  <span className="font-bold text-sm gradient-text">{row.deps}</span>
-                  <span className="text-xs text-muted-foreground">{row.dr2}</span>
-                  <span className="text-xs text-muted-foreground">{row.dr3}</span>
-                </div>
-              ))}
-
-              {/* Totals row */}
-              <div
-                className="grid items-center px-5 py-4 text-sm"
-                style={{
-                  gridTemplateColumns: "90px 1fr 1fr 80px 70px 100px 60px 60px",
-                  background: "linear-gradient(90deg, rgba(0,198,255,0.06), rgba(139,92,246,0.04))",
-                  borderTop: "1px solid rgba(0,198,255,0.15)",
-                }}
-              >
-                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span>
-                <span className="text-muted-foreground text-xs">—</span>
-                <span className="text-muted-foreground text-xs">—</span>
-                <span className="text-muted-foreground text-xs">—</span>
-                <span className="text-muted-foreground text-xs">—</span>
-                <span className="font-black text-base gradient-text">€688,887</span>
-                <span className="text-muted-foreground text-xs">—</span>
-                <span className="text-muted-foreground text-xs">—</span>
+              {/* Mobile scroll hint */}
+              <div className="flex items-center justify-center gap-1.5 py-2 md:hidden"
+                style={{ borderTop: "1px solid rgba(255,255,255,0.04)", background: "rgba(255,255,255,0.01)" }}>
+                <span className="text-[10px] text-muted-foreground">Scroll to see all columns</span>
+                <span className="text-[10px] text-muted-foreground">→</span>
               </div>
             </div>
           </FadeIn>
