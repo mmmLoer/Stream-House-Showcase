@@ -874,11 +874,25 @@ export default function Home() {
                         </tr>
                       </thead>
                       <tbody>
+                        {/* ── Summary row FIRST ── */}
+                        <tr style={{ background: "linear-gradient(90deg,rgba(0,198,255,0.08),rgba(139,92,246,0.05))", borderBottom: "1px solid rgba(0,198,255,0.2)" }}>
+                          <td style={{ padding: "14px 14px", whiteSpace: "nowrap" }}>
+                            <span className="text-xs font-black uppercase tracking-wider" style={{ color: "#00C6FF" }}>92 Campaigns</span>
+                          </td>
+                          <td colSpan={4} style={{ padding: "14px 14px" }}>
+                            <span className="text-xs text-muted-foreground">All campaigns · Feb 22 – Mar 23, 2026</span>
+                          </td>
+                          <td style={{ padding: "14px 14px", whiteSpace: "nowrap" }}>
+                            <span className="font-black text-lg gradient-text">€688,887</span>
+                          </td>
+                          <td colSpan={2} style={{ padding: "14px 14px" }} />
+                        </tr>
+                        {/* ── Breakdown rows ── */}
                         {CAMPAIGNS.map((row, i) => (
                           <tr key={row.id}
-                            style={{ borderBottom: i < CAMPAIGNS.length-1 ? "1px solid rgba(255,255,255,0.04)" : "none", background: row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.06),transparent)" : undefined, transition: "background 0.15s" }}
+                            style={{ borderBottom: i < CAMPAIGNS.length-1 ? "1px solid rgba(255,255,255,0.04)" : "none", background: row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.04),transparent)" : undefined, transition: "background 0.15s" }}
                             onMouseEnter={e => { if (!row.highlight) (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"; }}
-                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.06),transparent)" : ""; }}>
+                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.04),transparent)" : ""; }}>
                             <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
                               <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>{row.id}</span>
                               {row.highlight && <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full font-bold align-middle" style={{ background: "rgba(0,198,255,0.18)", color: "#00C6FF" }}>BEST</span>}
@@ -893,21 +907,13 @@ export default function Home() {
                           </tr>
                         ))}
                       </tbody>
-                      <tfoot>
-                        <tr style={{ background: "linear-gradient(90deg,rgba(0,198,255,0.06),rgba(139,92,246,0.04))", borderTop: "1px solid rgba(0,198,255,0.18)" }}>
-                          <td style={{ padding: "14px" }}><span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span></td>
-                          <td colSpan={4} style={{ padding: "14px" }}><span className="text-xs text-muted-foreground">All campaigns · Feb 22 – Mar 23, 2026</span></td>
-                          <td style={{ padding: "14px" }}><span className="font-black text-lg gradient-text">€688,887</span></td>
-                          <td colSpan={2} style={{ padding: "14px" }} />
-                        </tr>
-                      </tfoot>
                     </table>
                   </div>
 
                   {/* ── MOBILE view (< md) ── */}
                   <div className="md:hidden">
 
-                    {/* Compact summary table — always visible on mobile */}
+                    {/* Compact table — summary row first, breakdown below */}
                     <table style={{ width: "100%", borderCollapse: "collapse" }}>
                       <thead>
                         <tr style={{ background: "rgba(255,255,255,0.02)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
@@ -918,9 +924,25 @@ export default function Home() {
                         </tr>
                       </thead>
                       <tbody>
+                        {/* ── Summary row FIRST ── */}
+                        <tr style={{ background: "linear-gradient(90deg,rgba(0,198,255,0.08),rgba(139,92,246,0.05))", borderBottom: "1px solid rgba(0,198,255,0.2)" }}>
+                          <td style={{ padding: "12px 12px", whiteSpace: "nowrap" }}>
+                            <span className="text-xs font-black uppercase tracking-wider" style={{ color: "#00C6FF" }}>92 Total</span>
+                          </td>
+                          <td style={{ padding: "12px 8px" }}>
+                            <span className="text-xs text-muted-foreground">—</span>
+                          </td>
+                          <td style={{ padding: "12px 8px" }}>
+                            <span className="text-xs text-muted-foreground">—</span>
+                          </td>
+                          <td style={{ padding: "12px 8px", whiteSpace: "nowrap" }}>
+                            <span className="font-black text-base gradient-text">€688,887</span>
+                          </td>
+                        </tr>
+                        {/* ── Breakdown rows ── */}
                         {CAMPAIGNS.map((row, i) => (
                           <tr key={row.id}
-                            style={{ borderBottom: i < CAMPAIGNS.length-1 ? "1px solid rgba(255,255,255,0.04)" : "none", background: row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.06),transparent)" : undefined }}>
+                            style={{ borderBottom: i < CAMPAIGNS.length-1 ? "1px solid rgba(255,255,255,0.04)" : "none", background: row.highlight ? "linear-gradient(90deg,rgba(0,198,255,0.04),transparent)" : undefined }}>
                             <td style={{ padding: "12px 12px", whiteSpace: "nowrap" }}>
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>{row.id}</span>
@@ -937,13 +959,6 @@ export default function Home() {
                           </tr>
                         ))}
                       </tbody>
-                      <tfoot>
-                        <tr style={{ background: "linear-gradient(90deg,rgba(0,198,255,0.06),rgba(139,92,246,0.04))", borderTop: "1px solid rgba(0,198,255,0.18)" }}>
-                          <td style={{ padding: "12px 12px" }}><span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span></td>
-                          <td colSpan={2} style={{ padding: "12px 8px" }}><span className="text-xs text-muted-foreground">Feb 22–Mar 23</span></td>
-                          <td style={{ padding: "12px 8px" }}><span className="font-black text-base gradient-text">€688,887</span></td>
-                        </tr>
-                      </tfoot>
                     </table>
 
                     {/* Toggle button */}
