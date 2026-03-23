@@ -855,20 +855,23 @@ export default function Home() {
                 </span>
               </div>
 
-              {/* Scrollable table area */}
-              <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
-                <table style={{ width: "100%", minWidth: 660, borderCollapse: "collapse" }}>
+              {/* Table — responsive: fewer cols on mobile, all cols on desktop */}
+              <div style={{ width: "100%" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
                     <tr style={{ background: "rgba(255,255,255,0.02)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                      {["Campaign", "Visitors", "Regs", "Conv. Rate", "FTDs", "Deposits", "2DR", "3DR"].map((h) => (
-                        <th
-                          key={h}
-                          className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground"
-                          style={{ padding: "10px 14px", whiteSpace: "nowrap" }}
-                        >
-                          {h}
-                        </th>
-                      ))}
+                      {/* Always visible */}
+                      <th className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>Campaign</th>
+                      {/* Hidden on mobile */}
+                      <th className="hidden md:table-cell text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>Visitors</th>
+                      <th className="hidden md:table-cell text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>Regs</th>
+                      {/* Always visible */}
+                      <th className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>Conv. Rate</th>
+                      <th className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>FTDs</th>
+                      <th className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>Deposits</th>
+                      <th className="text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>2DR</th>
+                      {/* Hidden on mobile */}
+                      <th className="hidden md:table-cell text-left text-[10px] font-bold uppercase tracking-widest text-muted-foreground" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>3DR</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -889,56 +892,45 @@ export default function Home() {
                         onMouseEnter={(e) => { if (!row.highlight) (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"; }}
                         onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = row.highlight ? "linear-gradient(90deg, rgba(0,198,255,0.06), transparent)" : ""; }}
                       >
-                        {/* Campaign ID */}
-                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
-                          <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>
-                            {row.id}
-                          </span>
+                        <td style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>
+                          <span className="font-mono font-bold text-xs" style={{ color: row.highlight ? "#00C6FF" : "hsl(var(--muted-foreground))" }}>{row.id}</span>
                           {row.highlight && (
-                            <span className="ml-2 text-[9px] px-1.5 py-0.5 rounded-full font-bold align-middle"
-                              style={{ background: "rgba(0,198,255,0.18)", color: "#00C6FF" }}>
-                              BEST
-                            </span>
+                            <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full font-bold align-middle" style={{ background: "rgba(0,198,255,0.18)", color: "#00C6FF" }}>BEST</span>
                           )}
                         </td>
-                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.uniqs}</td>
-                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.regs}</td>
-                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
-                          <span className="font-bold text-sm" style={{
-                            color: parseFloat(row.cr) > 50 ? "#53fc18" : parseFloat(row.cr) > 20 ? "#00C6FF" : "hsl(var(--foreground))"
-                          }}>{row.cr}</span>
+                        <td className="hidden md:table-cell text-sm" style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>{row.uniqs}</td>
+                        <td className="hidden md:table-cell text-sm" style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>{row.regs}</td>
+                        <td style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>
+                          <span className="font-bold text-sm" style={{ color: parseFloat(row.cr) > 50 ? "#53fc18" : parseFloat(row.cr) > 20 ? "#00C6FF" : "hsl(var(--foreground))" }}>{row.cr}</span>
                         </td>
-                        <td className="text-sm" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.ftd}</td>
-                        <td style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>
+                        <td className="text-sm" style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>{row.ftd}</td>
+                        <td style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>
                           <span className="font-bold text-sm gradient-text">{row.deps}</span>
                         </td>
-                        <td className="text-xs text-muted-foreground" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.dr2}</td>
-                        <td className="text-xs text-muted-foreground" style={{ padding: "13px 14px", whiteSpace: "nowrap" }}>{row.dr3}</td>
+                        <td className="text-xs text-muted-foreground" style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>{row.dr2}</td>
+                        <td className="hidden md:table-cell text-xs text-muted-foreground" style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>{row.dr3}</td>
                       </tr>
                     ))}
                   </tbody>
                   <tfoot>
                     <tr style={{ background: "linear-gradient(90deg, rgba(0,198,255,0.06), rgba(139,92,246,0.04))", borderTop: "1px solid rgba(0,198,255,0.18)" }}>
-                      <td style={{ padding: "14px" }}>
+                      <td style={{ padding: "13px 12px" }}>
                         <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">92 total</span>
                       </td>
-                      <td colSpan={4} style={{ padding: "14px" }}>
-                        <span className="text-xs text-muted-foreground">All campaigns · Feb 22 – Mar 23, 2026</span>
+                      <td className="hidden md:table-cell" colSpan={2} style={{ padding: "13px 12px" }}>
+                        <span className="text-xs text-muted-foreground">All campaigns</span>
                       </td>
-                      <td style={{ padding: "14px", whiteSpace: "nowrap" }}>
-                        <span className="font-black text-lg gradient-text">€688,887</span>
+                      <td colSpan={2} style={{ padding: "13px 12px" }}>
+                        <span className="text-xs text-muted-foreground hidden sm:inline">Feb 22 – Mar 23</span>
                       </td>
-                      <td colSpan={2} style={{ padding: "14px" }} />
+                      <td style={{ padding: "13px 12px", whiteSpace: "nowrap" }}>
+                        <span className="font-black text-base gradient-text">€688,887</span>
+                      </td>
+                      <td style={{ padding: "13px 12px" }} />
+                      <td className="hidden md:table-cell" style={{ padding: "13px 12px" }} />
                     </tr>
                   </tfoot>
                 </table>
-              </div>
-
-              {/* Mobile scroll hint */}
-              <div className="flex items-center justify-center gap-1.5 py-2 md:hidden"
-                style={{ borderTop: "1px solid rgba(255,255,255,0.04)", background: "rgba(255,255,255,0.01)" }}>
-                <span className="text-[10px] text-muted-foreground">Scroll to see all columns</span>
-                <span className="text-[10px] text-muted-foreground">→</span>
               </div>
             </div>
           </FadeIn>
