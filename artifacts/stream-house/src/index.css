@@ -155,6 +155,12 @@
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-8px); }
 }
+@keyframes floatParticle {
+  0%   { transform: translateY(0px) translateX(0px); opacity: var(--op, 0.2); }
+  33%  { transform: translateY(-18px) translateX(8px); }
+  66%  { transform: translateY(-8px) translateX(-6px); }
+  100% { transform: translateY(0px) translateX(0px); opacity: var(--op, 0.2); }
+}
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.4; }
   50%       { opacity: 0.8; }

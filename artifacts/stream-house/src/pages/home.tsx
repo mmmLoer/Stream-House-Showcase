@@ -1,5 +1,131 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import { Play, Globe, Users, Video, ExternalLink, ChevronRight } from "lucide-react";
+
+/* ── Cursor Glow Spotlight ── */
+function CursorGlow() {
+  const [pos, setPos] = useState({ x: -1000, y: -1000 });
+  useEffect(() => {
+    const move = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, []);
+  return (
+    <div
+      className="pointer-events-none fixed inset-0 z-[1]"
+      style={{ overflow: "hidden" }}
+    >
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: 700,
+          height: 700,
+          left: pos.x - 350,
+          top: pos.y - 350,
+          background: "radial-gradient(circle, rgba(0,198,255,0.055) 0%, transparent 70%)",
+          transition: "left 0.12s ease-out, top 0.12s ease-out",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ── 3D Tilt Card ── */
+function TiltCard({ children, className = "", style = {} }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const [hovered, setHovered] = useState(false);
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    setTilt({ rx: (y - 0.5) * -14, ry: (x - 0.5) * 14, gx: x * 100, gy: y * 100 });
+  };
+  const onLeave = () => { setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 }); setHovered(false); };
+  const onEnter = () => setHovered(true);
+
+  return (
+    <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} onMouseEnter={onEnter} style={{ perspective: 900 }}>
+      <div
+        className={`relative ${className}`}
+        style={{
+          ...style,
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) ${hovered ? "scale(1.02)" : "scale(1)"}`,
+          transition: hovered ? "transform 0.08s ease-out" : "transform 0.4s ease-out",
+        }}
+      >
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none z-10"
+          style={{
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(0,198,255,0.1) 0%, transparent 55%)`,
+            opacity: hovered ? 1 : 0,
+            transition: "opacity 0.3s",
+          }}
+        />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ── Typewriter ── */
+function Typewriter({ text, speed = 42, className = "" }: { text: string; speed?: number; className?: string }) {
+  const [shown, setShown] = useState(0);
+  const [cursorVisible, setCursorVisible] = useState(true);
+  useEffect(() => {
+    if (shown >= text.length) return;
+    const t = setTimeout(() => setShown((s) => s + 1), speed);
+    return () => clearTimeout(t);
+  }, [shown, text, speed]);
+  useEffect(() => {
+    const t = setInterval(() => setCursorVisible((v) => !v), 530);
+    return () => clearInterval(t);
+  }, []);
+  const done = shown >= text.length;
+  return (
+    <span className={className}>
+      {text.slice(0, shown)}
+      {!done && (
+        <span style={{ opacity: cursorVisible ? 1 : 0, color: "#00C6FF", transition: "opacity 0.05s" }}>|</span>
+      )}
+    </span>
+  );
+}
+
+/* ── Floating Particles ── */
+const PARTICLES = Array.from({ length: 22 }, (_, i) => ({
+  id: i,
+  size: 2 + Math.random() * 2.5,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  dur: 6 + Math.random() * 10,
+  delay: Math.random() * -12,
+  opacity: 0.15 + Math.random() * 0.3,
+}));
+
+function FloatingParticles() {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {PARTICLES.map((p) => (
+        <div
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            width: p.size,
+            height: p.size,
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            background: p.id % 3 === 0 ? "#a78bfa" : p.id % 3 === 1 ? "#00C6FF" : "#f59e0b",
+            opacity: p.opacity,
+            animation: `floatParticle ${p.dur}s ease-in-out ${p.delay}s infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 /* ── Scroll Progress Bar ── */
 function ScrollProgress() {
@@ -380,6 +506,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
+      <CursorGlow />
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/75">
@@ -441,6 +568,9 @@ export default function Home() {
           }}
         />
 
+        {/* Floating particles */}
+        <FloatingParticles />
+
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center gap-8">
 
           {/* Partnership badge */}
@@ -476,7 +606,9 @@ export default function Home() {
           {/* Headline */}
           <div>
             <h1 className="text-4xl md:text-6xl font-black leading-tight mb-4">
-              <span className="gradient-text">Daniel's Stream House</span>
+              <span className="gradient-text">
+                <Typewriter text="Daniel's Stream House" speed={48} />
+              </span>
             </h1>
             <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
               A premium multi-language casino content network with 7 contracted streamers across 6 key markets.
@@ -651,6 +783,7 @@ export default function Home() {
               { prefix: "$", target: 40, suffix: "K", label: "Avg Deposits", sub: "Per 10 streams" },
             ].map(({ prefix, target, suffix, label, sub, display }) => (
               <FadeIn key={label}>
+                <TiltCard>
                 <div
                   className="p-7 rounded-2xl text-center card-hover stat-glow"
                   style={{
@@ -668,6 +801,7 @@ export default function Home() {
                   <div className="font-semibold text-sm mb-1">{label}</div>
                   <div className="text-xs text-muted-foreground">{sub}</div>
                 </div>
+                </TiltCard>
               </FadeIn>
             ))}
           </div>
@@ -776,31 +910,33 @@ export default function Home() {
               .filter((s) => streamerFilter === "All" || s.market === streamerFilter)
               .map((s, i) => (
                 <FadeIn key={s.name} delay={i * 80}>
-                  <div className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover">
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-white/4 border border-white/8 flex items-center justify-center flex-shrink-0 text-xl">
-                        {s.flag}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-bold text-base">{s.name}</h3>
-                          <span className="text-xs text-muted-foreground">· Age {s.age}</span>
+                  <TiltCard>
+                    <div className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-white/4 border border-white/8 flex items-center justify-center flex-shrink-0 text-xl">
+                          {s.flag}
                         </div>
-                        <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
-                        <div className="flex items-center gap-4">
-                          <a href={s.instagram} target="_blank" rel="noopener noreferrer"
-                            className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-                            Instagram <ExternalLink className="w-3 h-3" />
-                          </a>
-                          <a href={`https://kick.com/${s.kick}`} target="_blank" rel="noopener noreferrer"
-                            className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
-                            Kick <ExternalLink className="w-3 h-3" />
-                          </a>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h3 className="font-bold text-base">{s.name}</h3>
+                            <span className="text-xs text-muted-foreground">· Age {s.age}</span>
+                          </div>
+                          <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
+                          <div className="flex items-center gap-4">
+                            <a href={s.instagram} target="_blank" rel="noopener noreferrer"
+                              className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                              Instagram <ExternalLink className="w-3 h-3" />
+                            </a>
+                            <a href={`https://kick.com/${s.kick}`} target="_blank" rel="noopener noreferrer"
+                              className="kick-badge text-xs px-2.5 py-1 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
+                              Kick <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </TiltCard>
                 </FadeIn>
               ))}
           </div>
@@ -831,29 +967,31 @@ export default function Home() {
               .filter((inf) => influencerFilter === "All" || inf.market === influencerFilter)
               .map((inf, i) => (
                 <FadeIn key={inf.name} delay={i * 60}>
-                  <div className="p-5 rounded-2xl bg-card/60 border border-white/6 card-hover flex flex-col h-full">
-                    <div className="flex items-start justify-between mb-3">
-                      <span className="text-2xl">{inf.flag}</span>
-                      {inf.isStreamer && (
-                        <span className="kick-badge text-[10px] px-2 py-0.5 rounded-full">Streamer</span>
-                      )}
-                    </div>
-                    <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
-                    <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
-                    <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
-                    <div className="flex items-center gap-3 mt-4">
-                      <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-                        Instagram <ExternalLink className="w-3 h-3" />
-                      </a>
-                      {inf.kick && (
-                        <a href={`https://kick.com/${inf.kick}`} target="_blank" rel="noopener noreferrer"
-                          className="kick-badge text-xs px-2 py-0.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
-                          Kick <ExternalLink className="w-3 h-3" />
+                  <TiltCard>
+                    <div className="p-5 rounded-2xl bg-card/60 border border-white/6 card-hover flex flex-col h-full">
+                      <div className="flex items-start justify-between mb-3">
+                        <span className="text-2xl">{inf.flag}</span>
+                        {inf.isStreamer && (
+                          <span className="kick-badge text-[10px] px-2 py-0.5 rounded-full">Streamer</span>
+                        )}
+                      </div>
+                      <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
+                      <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
+                      <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
+                      <div className="flex items-center gap-3 mt-4">
+                        <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
+                          className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                          Instagram <ExternalLink className="w-3 h-3" />
                         </a>
-                      )}
+                        {inf.kick && (
+                          <a href={`https://kick.com/${inf.kick}`} target="_blank" rel="noopener noreferrer"
+                            className="kick-badge text-xs px-2 py-0.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity">
+                            Kick <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  </TiltCard>
                 </FadeIn>
               ))}
           </div>
