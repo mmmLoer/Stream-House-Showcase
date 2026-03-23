@@ -254,13 +254,6 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          {/* Partner logos */}
-          <div className="flex items-center justify-center gap-4 mb-10">
-            <JustRickLogo className="h-9 w-auto" />
-            <span className="text-3xl text-white/20 font-thin">×</span>
-            <OneWinLogo className="h-9 w-auto" />
-          </div>
-
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium mb-8"
             style={{ background: "rgba(0,114,255,0.1)", borderColor: "rgba(0,198,255,0.25)", color: "#00C6FF" }}>
             <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#00C6FF" }} />
