@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 42" fill="none">
-  <!-- 1 -->
-  <text x="4" y="34" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="#1565c0">1</text>
-  <!-- win -->
-  <text x="30" y="34" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="#00bcd4">win</text>
-  <!-- dot above i -->
-  <circle cx="63" cy="6" r="4" fill="#00bcd4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72" fill="none">
+  <!-- "1" in dark blue -->
+  <text x="8" y="58" font-family="'Arial Black', 'Arial', sans-serif" font-weight="900" font-size="58" fill="#1565C0">1</text>
+  <!-- "win" in cyan -->
+  <text x="52" y="58" font-family="'Arial Black', 'Arial', sans-serif" font-weight="900" font-size="58" fill="#00C8E8">win</text>
+  <!-- Cyan dot above the "i" — the "i" starts at roughly x=90, center ~x=105 -->
+  <circle cx="105" cy="10" r="6" fill="#00C8E8"/>
 </svg>
