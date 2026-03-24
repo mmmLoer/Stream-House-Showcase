@@ -296,113 +296,173 @@ const streamers = [
   {
     name: "Juanma Castillo",
     age: 21,
-    description: "Content creator specialising in fashion, beauty pageants, European landmarks, and lifestyle.",
+    description: "Influencer & content creator specialising in fashion, beauty pageants, European landmarks, and lifestyle. Occasional model.",
     instagram: "https://www.instagram.com/juanmacastilloo",
     kick: "juanmacastilloo",
     flag: "🇪🇸",
     market: "Spanish",
+    stats: [
+      { label: "Niche", value: "Fashion & Lifestyle" },
+      { label: "Market", value: "Spanish GEO" },
+      { label: "Platform", value: "Kick + IG" },
+    ],
   },
   {
     name: "Manny Fresh",
     age: 25,
-    description: "Adrenaline travel and bikes. Brings American culture to Italy. One track reached 100M views.",
+    description: "Adrenaline, bikes, and travel. Brought American culture to Italy. One solo track hit 100M+ views. Owns his own clothing brand.",
     instagram: "https://www.instagram.com/manny_fresh",
     kick: "mannyfreshh",
     flag: "🇺🇸",
     market: "English / Italian",
+    stats: [
+      { label: "Track Views", value: "100M+" },
+      { label: "Niche", value: "Music & Travel" },
+      { label: "Market", value: "EN / IT GEOs" },
+    ],
   },
   {
     name: "Christian Urena",
     age: 23,
-    description: "Social media creator known for TikTok family content and gym lifestyle videos.",
+    description: "Social media professional creating TikTok family content and gym lifestyle videos. Subscriber count is now a personal achievement milestone.",
     instagram: "https://www.instagram.com/uree23",
     kick: "christianurena",
     flag: "🇪🇸",
     market: "Spanish",
+    stats: [
+      { label: "Platform", value: "TikTok + Kick" },
+      { label: "Niche", value: "Family & Gym" },
+      { label: "Market", value: "Spanish GEO" },
+    ],
   },
   {
     name: "Yaya Sillaah",
     age: 20,
-    description: "Former football player passionate about boxing and gym. Creates hidden pranks and social experiments.",
+    description: "Former football player turned boxing & gym enthusiast. Creates hidden pranks and social experiments with a highly engaged audience.",
     instagram: "https://www.instagram.com/_.redboyyy",
     kick: "yayasillaah",
     flag: "🌍",
     market: "Multi-GEO",
+    stats: [
+      { label: "Niche", value: "Boxing & Pranks" },
+      { label: "Market", value: "Multi-GEO" },
+      { label: "Platform", value: "Kick + IG" },
+    ],
   },
 ];
 
 const influencers = [
   {
     name: "Mai Camelo",
-    description: "Content creator and streamer focused on online gaming and casinos, building community through live streams.",
+    description: "Content creator & streamer focused on online gaming and casinos. Specialises in community building and conversions through live streams and strategy content.",
     instagram: "https://www.instagram.com/ma.camelo",
     kick: "maicamelo",
     flag: "🇧🇷",
     market: "Portuguese",
     isStreamer: true,
+    stats: [
+      { label: "Niche", value: "Gaming & Casino" },
+      { label: "Market", value: "Portuguese GEO" },
+      { label: "Platform", value: "Kick + IG" },
+    ],
   },
   {
     name: "Lux",
-    description: "550K+ Instagram followers. Avg 600+ concurrent viewers on stream. Travel and lifestyle creator.",
+    description: "Travel addict, content creator, and daily streamer. 550K+ Instagram followers. Averaging 600+ real concurrent viewers per stream. Life-changing moments from local streets to global views.",
     instagram: "https://www.instagram.com/lukabojovic23",
     kick: "lux27",
     flag: "🇷🇸",
     market: "European",
     isStreamer: true,
+    stats: [
+      { label: "Instagram", value: "550K+ followers" },
+      { label: "Avg Viewers", value: "600+ live" },
+      { label: "Market", value: "European GEO" },
+    ],
   },
   {
     name: "Allin",
-    description: "Former esports athlete and influencer who creates viral videos on social media platforms.",
+    description: "Former esports athlete turned full-time influencer. Creates viral funny videos across all social media platforms with a large, highly engaged adult audience.",
     instagram: "https://www.instagram.com/allin.az",
     kick: "allinaz",
     flag: "🌍",
     market: "Multi-GEO",
-    isStreamer: false,
+    isStreamer: true,
+    stats: [
+      { label: "Niche", value: "Viral & Comedy" },
+      { label: "Background", value: "Ex-Esports Pro" },
+      { label: "Market", value: "Multi-GEO" },
+    ],
   },
   {
     name: "Feraru",
-    description: "High-stakes gambler turned influencer with a large adult audience.",
+    description: "High-stakes gambler who lost over $3M at casinos — now a prominent influencer with an authentically large adult audience who trusts his experience.",
     instagram: "https://www.instagram.com/feraru17cm",
     kick: "feraru17cm",
     flag: "🇷🇴",
     market: "Romanian",
     isStreamer: true,
+    stats: [
+      { label: "Background", value: "$3M+ gambler" },
+      { label: "Audience", value: "Adult / High-value" },
+      { label: "Market", value: "Romanian GEO" },
+    ],
   },
   {
     name: "Barbie Food",
-    description: "Lifestyle and food aesthetics blogger from Odesa. Around 400,000 followers.",
+    description: "Lifestyle and food aesthetics blogger from Odesa. Creates relatable everyday-life content with approximately 400K TikTok followers and 60–70K on Instagram.",
     instagram: "https://www.instagram.com/barbiefood",
     kick: null,
     flag: "🇺🇦",
     market: "Eastern European",
     isStreamer: false,
+    stats: [
+      { label: "TikTok", value: "~400K followers" },
+      { label: "Instagram", value: "60–70K followers" },
+      { label: "Market", value: "Eastern Europe" },
+    ],
   },
   {
     name: "Maddy",
-    description: "Professional model from Romania. Participates in beauty pageants and follows fashion trends.",
+    description: "Professional model from Romania. Active in beauty pageants and follows top fashion trends with a dedicated, style-conscious following.",
     instagram: "https://www.instagram.com/maddyla",
     kick: null,
     flag: "🇷🇴",
     market: "Romanian",
     isStreamer: false,
+    stats: [
+      { label: "Niche", value: "Fashion & Beauty" },
+      { label: "Market", value: "Romanian GEO" },
+      { label: "Platform", value: "Instagram" },
+    ],
   },
   {
     name: "Nadja Milijancevic",
-    description: "Serbian athlete & digital creator. Former junior World and European kickboxing champion.",
+    description: "Serbian athlete & digital creator based in Belgrade. Former junior World and European kickboxing champion. Athletic discipline meets strong online engagement.",
     instagram: "https://www.instagram.com/nadja_milijancevic",
     kick: null,
     flag: "🇷🇸",
     market: "Serbian / Balkan",
     isStreamer: false,
+    stats: [
+      { label: "Background", value: "World Champion" },
+      { label: "Niche", value: "Sports & Fitness" },
+      { label: "Market", value: "Balkan GEO" },
+    ],
   },
   {
     name: "Alessia Carlino",
-    description: "Italian-born digital creator with a strong personal brand across Instagram.",
+    description: "Italian-born digital creator known for expressive style and high engagement rates, delivering eye-catching content that resonates with a young, trend-driven audience.",
     instagram: "https://www.instagram.com/alessiacarlino",
     kick: null,
     flag: "🇮🇹",
     market: "Italian",
     isStreamer: false,
+    stats: [
+      { label: "Niche", value: "Style & Lifestyle" },
+      { label: "Market", value: "Italian GEO" },
+      { label: "Audience", value: "Young & Trend-driven" },
+    ],
   },
 ];
 
@@ -416,86 +476,97 @@ const languages = [
 ];
 
 const videos = [
-  { kick: "juanmacastilloo", name: "Juanma Castillo", flag: "🇪🇸", market: "Spanish" },
-  { kick: "mannyfreshh", name: "Manny Fresh", flag: "🇺🇸", market: "English / Italian" },
-  { kick: "christianurena", name: "Christian Urena", flag: "🇪🇸", market: "Spanish" },
-  { kick: "yayasillaah", name: "Yaya Sillaah", flag: "🌍", market: "Multi-GEO" },
-  { kick: "maicamelo", name: "Mai Camelo", flag: "🇧🇷", market: "Portuguese" },
-  { kick: "lux27", name: "Lux", flag: "🇷🇸", market: "European" },
-  { kick: "feraru17cm", name: "Feraru", flag: "🇷🇴", market: "Romanian" },
+  { kick: "juanmacastilloo", youtubeId: "saXdMi-_l3g",  name: "Juanma Castillo", flag: "🇪🇸", market: "Spanish" },
+  { kick: "mannyfreshh",     youtubeId: "QYodnEBnB64",  name: "Manny Fresh",     flag: "🇺🇸", market: "English / Italian" },
+  { kick: "christianurena",  youtubeId: "P7eW6OQ7ROc",  name: "Christian Urena", flag: "🇪🇸", market: "Spanish" },
+  { kick: "yayasillaah",     youtubeId: "Wdizws83Hurs", name: "Yaya Sillaah",    flag: "🌍",  market: "Multi-GEO" },
+  { kick: "maicamelo",       youtubeId: "HkQ-HXLrNcU",  name: "Mai Camelo",      flag: "🇧🇷", market: "Portuguese" },
+  { kick: "lux27",           youtubeId: "oVJEqC6fxlY",  name: "Lux",             flag: "🇷🇸", market: "European" },
+  { kick: "allinaz",         youtubeId: "OzBXIsYXGZo",  name: "Allin",           flag: "🌍",  market: "Multi-GEO" },
+  { kick: "feraru17cm",      youtubeId: "J6lf8XCqjBlg", name: "Feraru",          flag: "🇷🇴", market: "Romanian" },
 ];
 
-function StreamCard({ channel, name, flag, market }: { channel: string; name: string; flag: string; market: string }) {
+function StreamCard({ channel, youtubeId, name, flag, market }: { channel: string; youtubeId: string; name: string; flag: string; market: string }) {
   const [loaded, setLoaded] = useState(false);
   const kickUrl = `https://kick.com/${channel}`;
-  const embedUrl = `https://player.kick.com/${channel}?autoplay=true&muted=false`;
+  const youtubeUrl = `https://www.youtube.com/shorts/${youtubeId}`;
+  const embedUrl = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&loop=1&playlist=${youtubeId}`;
 
   return (
     <div className="rounded-2xl overflow-hidden border border-white/8 bg-card/60 backdrop-blur-sm card-hover flex flex-col">
-      <div className="relative aspect-video bg-black">
+      {/* Portrait 9:16 container for YouTube Shorts */}
+      <div className="relative bg-black" style={{ aspectRatio: "9/16", maxHeight: 480 }}>
         {!loaded ? (
-          /* Entire thumbnail area is one big click target */
           <button
             onClick={() => setLoaded(true)}
             className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 group"
             style={{ background: "linear-gradient(135deg, #0a0e1a 0%, #111827 100%)" }}
           >
-            {/* Streamer name top-left */}
+            {/* Streamer name + platform badge */}
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
               <span className="text-base">{flag}</span>
               <span className="text-xs font-semibold text-white/70">{name}</span>
               <span
                 className="text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1"
-                style={{ background: "rgba(83,252,24,0.15)", color: "#53fc18", border: "1px solid rgba(83,252,24,0.3)" }}
+                style={{ background: "rgba(255,0,0,0.15)", color: "#ff4444", border: "1px solid rgba(255,0,0,0.3)" }}
               >
-                KICK
+                YouTube
               </span>
             </div>
 
             {/* Play button */}
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-110 group-active:scale-95"
-              style={{ background: "linear-gradient(135deg, #53fc18, #22c55e)", boxShadow: "0 0 40px rgba(83,252,24,0.4)" }}
+              style={{ background: "linear-gradient(135deg, #ff4444, #cc0000)", boxShadow: "0 0 40px rgba(255,68,68,0.4)" }}
             >
-              <Play className="w-7 h-7 text-black ml-1" />
+              <Play className="w-7 h-7 text-white ml-1" />
             </div>
-            <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">Tap to load stream</span>
+            <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">Tap to play</span>
           </button>
         ) : (
           <iframe
             src={embedUrl}
             className="w-full h-full"
             allowFullScreen
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
-            referrerPolicy="origin"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             title={name}
-            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           />
         )}
       </div>
 
-      <div className="px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="px-4 py-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="text-base">{flag}</span>
-          <div>
-            <div className="font-semibold text-sm text-foreground">{name}</div>
+          <div className="min-w-0">
+            <div className="font-semibold text-sm text-foreground truncate">{name}</div>
             <div className="text-xs text-muted-foreground">{market}</div>
           </div>
         </div>
-        <a
-          href={kickUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="kick-badge text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:opacity-80 transition-opacity font-semibold"
-        >
-          Watch on Kick <ExternalLink className="w-3 h-3" />
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href={youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs px-2.5 py-1.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity font-semibold"
+            style={{ background: "rgba(255,68,68,0.12)", border: "1px solid rgba(255,68,68,0.25)", color: "#ff4444" }}
+          >
+            YouTube <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href={kickUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kick-badge text-xs px-2.5 py-1.5 rounded-full flex items-center gap-1 hover:opacity-80 transition-opacity font-semibold"
+          >
+            Kick <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
       </div>
     </div>
   );
 }
 
-const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers"];
+const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers", "commercial"];
 const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Multi-GEO", "Romanian"];
 
 export default function Home() {
@@ -612,14 +683,14 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              A premium multi-language casino content network with 7 contracted streamers across 6 key markets.
+              A premium multi-language casino content network with 8 contracted streamers across 6 key markets.
             </p>
           </div>
 
           {/* Stats row */}
           <div className="flex flex-wrap items-center justify-center gap-8 py-2">
             {[
-              { value: "7", label: "Streamers" },
+              { value: "8", label: "Streamers" },
               { value: "6", label: "Languages" },
               { value: "1,000+", label: "Influencers" },
               { value: "$40K", label: "Avg Deposits / 10 Streams" },
@@ -677,7 +748,7 @@ export default function Home() {
               </p>
               <div className="space-y-3">
                 {[
-                  "7 in-house contracted streamers",
+                  "8 in-house contracted streamers",
                   "Consistent multi-GEO coverage",
                   "Structured, event-driven content formats",
                   "1,000+ influencer guest network",
@@ -1022,17 +1093,17 @@ export default function Home() {
       <section id="streams" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="section-tag mb-6">Live Content</div>
+            <div className="section-tag mb-6">Content Highlights</div>
             <h2 className="text-4xl md:text-5xl font-black">
-              Watch the <span className="gradient-text">Streams</span>
+              Watch the <span className="gradient-text">Highlights</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-              All 7 contracted streamers — live on Kick. Click any player to load.
+              YouTube Shorts from all 8 contracted streamers. Tap any card to play.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {videos.map((v) => (
-              <StreamCard key={v.kick} channel={v.kick} name={v.name} flag={v.flag} market={v.market} />
+              <StreamCard key={v.kick} channel={v.kick} youtubeId={v.youtubeId} name={v.name} flag={v.flag} market={v.market} />
             ))}
           </div>
         </div>
@@ -1112,6 +1183,14 @@ export default function Home() {
                           </div>
                           <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
                           <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
+                          <div className="grid grid-cols-3 gap-2 mb-4">
+                            {s.stats.map((st) => (
+                              <div key={st.label} className="rounded-lg p-2 text-center" style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.1)" }}>
+                                <div className="text-xs font-bold gradient-text leading-tight">{st.value}</div>
+                                <div className="text-[10px] text-muted-foreground mt-0.5">{st.label}</div>
+                              </div>
+                            ))}
+                          </div>
                           <div className="flex items-center gap-4">
                             <a href={s.instagram} target="_blank" rel="noopener noreferrer"
                               className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
@@ -1166,8 +1245,16 @@ export default function Home() {
                       </div>
                       <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
                       <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
-                      <p className="text-xs text-muted-foreground leading-relaxed flex-1">{inf.description}</p>
-                      <div className="flex items-center gap-3 mt-4">
+                      <p className="text-xs text-muted-foreground leading-relaxed flex-1 mb-3">{inf.description}</p>
+                      <div className="grid grid-cols-3 gap-1.5 mb-3">
+                        {inf.stats.map((st) => (
+                          <div key={st.label} className="rounded-md p-1.5 text-center" style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.1)" }}>
+                            <div className="text-[10px] font-bold gradient-text leading-tight">{st.value}</div>
+                            <div className="text-[9px] text-muted-foreground mt-0.5">{st.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex items-center gap-3 mt-2">
                         <a href={inf.instagram} target="_blank" rel="noopener noreferrer"
                           className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                           Instagram <ExternalLink className="w-3 h-3" />
@@ -1183,6 +1270,157 @@ export default function Home() {
                   </TiltCard>
                 </FadeIn>
               ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
+      {/* ── COMMERCIAL ── */}
+      <section id="commercial" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="section-tag mb-6">Partnership Offer</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Commercial <span className="gradient-text">Packages</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Two structured integration tiers — choose the level of 1win brand presence that fits your acquisition goals.
+            </p>
+          </div>
+
+          {/* Package cards */}
+          <div className="grid md:grid-cols-2 gap-6 mb-14">
+            {/* Package 1 */}
+            <FadeIn delay={0}>
+              <div className="rounded-3xl p-8 h-full flex flex-col" style={{ background: "linear-gradient(135deg, rgba(0,198,255,0.07) 0%, rgba(0,114,255,0.04) 100%)", border: "1px solid rgba(0,198,255,0.2)" }}>
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#00C6FF" }}>Package #1</div>
+                    <h3 className="text-2xl font-black">Standard Campaign</h3>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-3xl font-black gradient-text">$50K</div>
+                    <div className="text-xs text-muted-foreground">per month</div>
+                  </div>
+                </div>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {[
+                    "20 streams per month",
+                    "Minimum 60 minutes per stream",
+                    "Minimum 40 clips produced",
+                    "Clips distributed across 20+ influencer accounts",
+                    "1win visible in top-left corner + bottom section overlay",
+                    "Consistent on-screen presence throughout each stream",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <span className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold" style={{ background: "rgba(0,198,255,0.15)", color: "#00C6FF" }}>✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="rounded-2xl p-4" style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.12)" }}>
+                  <div className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "#00C6FF" }}>Estimated Outcome</div>
+                  <div className="text-2xl font-black mb-1">200–350</div>
+                  <div className="text-xs text-muted-foreground">high-quality depositing players per month</div>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Package 2 */}
+            <FadeIn delay={100}>
+              <div className="rounded-3xl p-8 h-full flex flex-col relative overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(139,92,246,0.06) 100%)", border: "1px solid rgba(245,158,11,0.3)" }}>
+                <div className="absolute top-4 right-4">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: "rgba(245,158,11,0.2)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.3)" }}>EXCLUSIVE</span>
+                </div>
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#f59e0b" }}>Package #2</div>
+                    <h3 className="text-2xl font-black">Full Brand Integration</h3>
+                  </div>
+                </div>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {[
+                    "Brand integrated across all streams",
+                    "Present in all visual elements and overlays",
+                    "Full channel-level presentation of 1win",
+                    "No competitor presence — exclusive visibility",
+                    "Continuous media exposure across every session",
+                    "Sustained audience engagement at scale",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <span className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold" style={{ background: "rgba(245,158,11,0.15)", color: "#f59e0b" }}>✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="rounded-2xl p-4" style={{ background: "rgba(245,158,11,0.06)", border: "1px solid rgba(245,158,11,0.15)" }}>
+                  <div className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "#f59e0b" }}>Estimated Outcome</div>
+                  <div className="text-2xl font-black mb-1" style={{ color: "#f59e0b" }}>~1,500</div>
+                  <div className="text-xs text-muted-foreground">new depositing players + significant market visibility growth</div>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Payment Terms + Operating Cadence row */}
+          <div className="grid md:grid-cols-3 gap-4 mb-12">
+            <FadeIn delay={0}>
+              <div className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                <div className="text-2xl mb-3">💳</div>
+                <h4 className="font-bold mb-3">Payment Terms</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> 50% upfront at contract signing</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> 50% mid-month payment</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> Recurring monthly billing</li>
+                </ul>
+              </div>
+            </FadeIn>
+            <FadeIn delay={80}>
+              <div className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                <div className="text-2xl mb-3">📅</div>
+                <h4 className="font-bold mb-3">Operating Cadence</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> 25 streams per month</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> 90-minute live sessions</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> Continuous multi-language rotation</li>
+                </ul>
+              </div>
+            </FadeIn>
+            <FadeIn delay={160}>
+              <div className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                <div className="text-2xl mb-3">🎬</div>
+                <h4 className="font-bold mb-3">Content Engine</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> 100+ clips produced monthly</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> Distributed on TikTok, YouTube Shorts & X</li>
+                  <li className="flex items-center gap-2"><span style={{ color: "#00C6FF" }}>→</span> Wins, reactions, races, giveaways</li>
+                </ul>
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Value delivered row */}
+          <div className="rounded-3xl p-8" style={{ background: "linear-gradient(135deg, rgba(0,198,255,0.05) 0%, rgba(139,92,246,0.03) 100%)", border: "1px solid rgba(255,255,255,0.07)" }}>
+            <h4 className="font-bold text-lg mb-6 text-center">What You Get With Every Package</h4>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {[
+                { icon: "🌍", title: "Multi-language exposure", desc: "One partnership, 6 language markets" },
+                { icon: "📡", title: "25 structured streams", desc: "Predictable monthly live delivery" },
+                { icon: "🎞️", title: "100+ short clips", desc: "Persistent short-form distribution" },
+                { icon: "🤝", title: "Influencer collaborations", desc: "Audience expansion via guest integrations" },
+                { icon: "🎁", title: "Community engagement", desc: "Giveaways, chat activity, recurring interaction" },
+                { icon: "🎯", title: "Player acquisition system", desc: "Entertainment designed to convert" },
+              ].map((v) => (
+                <div key={v.title} className="flex items-start gap-3">
+                  <span className="text-xl flex-shrink-0">{v.icon}</span>
+                  <div>
+                    <div className="text-sm font-bold mb-0.5">{v.title}</div>
+                    <div className="text-xs text-muted-foreground">{v.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
