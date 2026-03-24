@@ -367,6 +367,13 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
+const SOCIAL_COLORS: Record<string, string> = {
+  IG:   "#E1306C",
+  TT:   "#69C9D0",
+  YT:   "#ff4444",
+  Kick: "#53fc18",
+};
+
 const streamers = [
   {
     name: "Juanma Castillo",
@@ -376,6 +383,10 @@ const streamers = [
     kick: "juanmacastilloo",
     flag: "🇪🇸",
     market: "Spanish",
+    social: [
+      { p: "IG", c: "128K" },
+      { p: "TT", c: "291K" },
+    ],
     stats: [
       { label: "Niche", value: "Fashion & Lifestyle" },
       { label: "Market", value: "Spanish GEO" },
@@ -390,6 +401,10 @@ const streamers = [
     kick: "mannyfreshh",
     flag: "🇨🇭",
     market: "English / Italian",
+    social: [
+      { p: "IG", c: "155K" },
+      { p: "YT", c: "320K" },
+    ],
     stats: [
       { label: "Track Views", value: "100M+" },
       { label: "Niche", value: "Music & Travel" },
@@ -404,6 +419,10 @@ const streamers = [
     kick: "christianurena",
     flag: "🇪🇸",
     market: "Spanish",
+    social: [
+      { p: "TT", c: "323K" },
+      { p: "IG", c: "50K" },
+    ],
     stats: [
       { label: "Platform", value: "TikTok + Kick" },
       { label: "Niche", value: "Family & Gym" },
@@ -418,6 +437,7 @@ const streamers = [
     kick: "yayasillaah",
     flag: "🌍",
     market: "Multi-GEO",
+    social: [] as { p: string; c: string }[],
     stats: [
       { label: "Niche", value: "Boxing & Pranks" },
       { label: "Market", value: "Multi-GEO" },
@@ -435,6 +455,10 @@ const influencers = [
     flag: "🇧🇷",
     market: "Portuguese",
     isStreamer: true,
+    social: [
+      { p: "IG", c: "32K" },
+      { p: "Kick", c: "Live" },
+    ],
     stats: [
       { label: "Niche", value: "Gaming & Casino" },
       { label: "Market", value: "Portuguese GEO" },
@@ -443,15 +467,20 @@ const influencers = [
   },
   {
     name: "Lux",
-    description: "Travel addict, content creator, and daily streamer. 550K+ Instagram followers. Averaging 600+ real concurrent viewers per stream. Life-changing moments from local streets to global views.",
+    description: "Travel addict, content creator, and daily streamer. Averaging 600+ real concurrent viewers per stream. Life-changing moments from local streets to global views.",
     instagram: "https://www.instagram.com/lukabojovic23",
     kick: "lux27",
     flag: "🇷🇸",
     market: "European",
     isStreamer: true,
+    social: [
+      { p: "IG", c: "590K" },
+      { p: "TT", c: "325K" },
+      { p: "YT", c: "500K" },
+    ],
     stats: [
-      { label: "Instagram", value: "550K+ followers" },
       { label: "Avg Viewers", value: "600+ live" },
+      { label: "Giveaways", value: "€350K+ gifted" },
       { label: "Market", value: "European GEO" },
     ],
   },
@@ -463,6 +492,9 @@ const influencers = [
     flag: "🇦🇿",
     market: "Azerbaijani / CIS",
     isStreamer: true,
+    social: [
+      { p: "IG", c: "149K" },
+    ],
     stats: [
       { label: "Niche", value: "Viral & Comedy" },
       { label: "Background", value: "Ex-Esports Pro" },
@@ -477,6 +509,10 @@ const influencers = [
     flag: "🇷🇴",
     market: "Romanian",
     isStreamer: true,
+    social: [
+      { p: "IG", c: "166K" },
+      { p: "TT", c: "45K" },
+    ],
     stats: [
       { label: "Background", value: "$3M+ gambler" },
       { label: "Audience", value: "Adult / High-value" },
@@ -485,26 +521,31 @@ const influencers = [
   },
   {
     name: "Barbie Food",
-    description: "Lifestyle and food aesthetics blogger from Odesa. Creates relatable everyday-life content with approximately 400K TikTok followers and 60–70K on Instagram.",
-    instagram: "https://www.instagram.com/barbiefood",
+    description: "Lifestyle and food aesthetics blogger from Odesa. Creates relatable everyday-life content with a large, highly engaged following across TikTok and Instagram.",
+    instagram: "https://www.instagram.com/barbie.food",
     kick: null,
     flag: "🇺🇦",
     market: "Eastern European",
     isStreamer: false,
+    social: [
+      { p: "TT", c: "400K" },
+      { p: "IG", c: "65K" },
+    ],
     stats: [
-      { label: "TikTok", value: "~400K followers" },
-      { label: "Instagram", value: "60–70K followers" },
+      { label: "Niche", value: "Lifestyle & Food" },
+      { label: "Engagement", value: "High-rate" },
       { label: "Market", value: "Eastern Europe" },
     ],
   },
   {
     name: "Maddy",
     description: "Professional model from Romania. Active in beauty pageants and follows top fashion trends with a dedicated, style-conscious following.",
-    instagram: "https://www.instagram.com/maddyla",
+    instagram: "https://www.instagram.com/maddy_la_",
     kick: null,
     flag: "🇷🇴",
     market: "Romanian",
     isStreamer: false,
+    social: [] as { p: string; c: string }[],
     stats: [
       { label: "Niche", value: "Fashion & Beauty" },
       { label: "Market", value: "Romanian GEO" },
@@ -513,14 +554,17 @@ const influencers = [
   },
   {
     name: "Nadja Milijancevic",
-    description: "Serbian athlete & digital creator based in Belgrade. Former junior World and European kickboxing champion. Athletic discipline meets strong online engagement.",
-    instagram: "https://www.instagram.com/nadja_milijancevic",
+    description: "Serbian athlete & digital creator based in Belgrade. Former 2× Junior World and European kickboxing champion. Athletic discipline meets strong online engagement.",
+    instagram: "https://www.instagram.com/milijancevic_nadja_13",
     kick: null,
     flag: "🇷🇸",
     market: "Serbian / Balkan",
     isStreamer: false,
+    social: [
+      { p: "IG", c: "70K" },
+    ],
     stats: [
-      { label: "Background", value: "World Champion" },
+      { label: "Background", value: "2× World Champ" },
       { label: "Niche", value: "Sports & Fitness" },
       { label: "Market", value: "Balkan GEO" },
     ],
@@ -528,11 +572,15 @@ const influencers = [
   {
     name: "Alessia Carlino",
     description: "Italian-born digital creator known for expressive style and high engagement rates, delivering eye-catching content that resonates with a young, trend-driven audience.",
-    instagram: "https://www.instagram.com/alessiacarlino",
+    instagram: "https://www.instagram.com/ale.carlino",
     kick: null,
     flag: "🇮🇹",
     market: "Italian",
     isStreamer: false,
+    social: [
+      { p: "IG", c: "374K" },
+      { p: "TT", c: "48K" },
+    ],
     stats: [
       { label: "Niche", value: "Style & Lifestyle" },
       { label: "Market", value: "Italian GEO" },
@@ -1319,7 +1367,7 @@ export default function Home() {
                           </div>
                           <span className="blue-badge text-xs px-2 py-0.5 rounded-full inline-block mb-3">{s.market}</span>
                           <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
-                          <div className="grid grid-cols-3 gap-2 mb-4">
+                          <div className="grid grid-cols-3 gap-2 mb-3">
                             {s.stats.map((st) => (
                               <div key={st.label} className="rounded-lg p-2 text-center" style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.1)" }}>
                                 <div className="text-xs font-bold gradient-text leading-tight">{st.value}</div>
@@ -1327,6 +1375,16 @@ export default function Home() {
                               </div>
                             ))}
                           </div>
+                          {s.social && s.social.length > 0 && (
+                            <div className="flex items-center gap-2 mb-3 flex-wrap">
+                              {s.social.map((so) => (
+                                <div key={so.p} className="flex items-center gap-1 px-2 py-0.5 rounded-full" style={{ background: "rgba(255,255,255,0.05)", border: `1px solid ${SOCIAL_COLORS[so.p]}40` }}>
+                                  <span className="text-[10px] font-bold" style={{ color: SOCIAL_COLORS[so.p] }}>{so.p}</span>
+                                  <span className="text-[10px] font-semibold text-white">{so.c}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
                           <div className="flex items-center gap-4">
                             <a href={s.instagram} target="_blank" rel="noopener noreferrer"
                               className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
@@ -1383,6 +1441,16 @@ export default function Home() {
                       <h3 className="font-bold text-sm mb-0.5">{inf.name}</h3>
                       <div className="text-xs text-muted-foreground mb-3">{inf.market}</div>
                       <p className="text-xs text-muted-foreground leading-relaxed flex-1 mb-3">{inf.description}</p>
+                      {inf.social && inf.social.length > 0 && (
+                        <div className="flex items-center gap-1.5 mb-3 flex-wrap">
+                          {inf.social.map((so) => (
+                            <div key={so.p} className="flex items-center gap-1 px-2 py-0.5 rounded-full" style={{ background: "rgba(255,255,255,0.05)", border: `1px solid ${SOCIAL_COLORS[so.p]}40` }}>
+                              <span className="text-[10px] font-bold" style={{ color: SOCIAL_COLORS[so.p] }}>{so.p}</span>
+                              <span className="text-[10px] font-semibold text-white">{so.c}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                       <div className="grid grid-cols-3 gap-1.5 mb-3">
                         {inf.stats.map((st) => (
                           <div key={st.label} className="rounded-md p-1.5 text-center" style={{ background: "rgba(0,198,255,0.06)", border: "1px solid rgba(0,198,255,0.1)" }}>
