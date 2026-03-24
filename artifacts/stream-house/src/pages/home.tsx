@@ -494,8 +494,8 @@ function StreamCard({ channel, youtubeId, name, flag, market }: { channel: strin
 
   return (
     <div className="rounded-2xl overflow-hidden border border-white/8 bg-card/60 backdrop-blur-sm card-hover flex flex-col">
-      {/* Portrait 9:16 container for YouTube Shorts */}
-      <div className="relative bg-black" style={{ aspectRatio: "9/16", maxHeight: 480 }}>
+      {/* 16:9 video container */}
+      <div className="relative bg-black" style={{ aspectRatio: "16/9" }}>
         {!loaded ? (
           <button
             onClick={() => setLoaded(true)}
@@ -566,7 +566,7 @@ function StreamCard({ channel, youtubeId, name, flag, market }: { channel: strin
   );
 }
 
-const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers", "commercial"];
+const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers", "product", "commercial", "impact"];
 const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Multi-GEO", "Romanian"];
 
 export default function Home() {
@@ -733,14 +733,70 @@ export default function Home() {
 
       <div className="divider-line" />
 
+      {/* ── MARKET GAP ── */}
+      <section className="py-28 px-6" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(255,68,68,0.02) 50%, transparent 100%)" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 1 · Market Gap</div>
+            <div className="section-tag mb-6">The Problem</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Most streamers deliver views,<br /><span style={{ color: "#ff6666" }}>not players.</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              The casino streaming market still lacks the fundamentals needed for reliable, scalable growth.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+            {[
+              { title: "No multi-GEO coverage", desc: "Most operators rely on single-language streamers with limited geographic reach." },
+              { title: "No structured content", desc: "Unplanned streams with no defined flow, format, or audience retention mechanics." },
+              { title: "No event-driven engagement", desc: "No recurring events to create anticipation and habitual repeat-viewing behaviour." },
+              { title: "No acquisition system", desc: "Views are delivered but not converted into measurable depositing player activity." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: "rgba(255,68,68,0.04)", border: "1px solid rgba(255,68,68,0.12)" }}>
+                  <div className="w-6 h-6 rounded-full mb-4 flex items-center justify-center text-xs font-black" style={{ background: "rgba(255,68,68,0.15)", color: "#ff6666" }}>✕</div>
+                  <h3 className="font-bold text-sm mb-2">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          <div className="text-center mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Answer</div>
+            <h3 className="text-2xl md:text-3xl font-black mb-2">Daniel's Stream House is the solution.</h3>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: "🌍", color: "#00C6FF", title: "Multi-language coverage", desc: "Localised reach across key markets through native-language hosts." },
+              { icon: "📅", color: "#53fc18", title: "Event-driven streams", desc: "Recurring formats designed to create anticipation and repeat viewing." },
+              { icon: "🤝", color: "#a78bfa", title: "Influencer integrations", desc: "Guest creators bring fresh audiences and social credibility." },
+              { icon: "🎯", color: "#f59e0b", title: "Acquisition focus", desc: "Content built to convert attention into measurable player activity." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: `${item.color}09`, border: `1px solid ${item.color}22` }}>
+                  <div className="text-2xl mb-3">{item.icon}</div>
+                  <h3 className="font-bold text-sm mb-2" style={{ color: item.color }}>{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
       {/* ── ABOUT ── */}
       <section id="about" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
+              <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
               <div className="section-tag mb-6">Overview</div>
               <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">
-                One studio. Seven languages.<br />
+                One studio. Six languages.<br />
                 <span className="gradient-text">Global reach.</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
@@ -814,6 +870,7 @@ export default function Home() {
       <section id="coverage" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
             <div className="section-tag mb-6">Language Coverage</div>
             <h2 className="text-4xl md:text-5xl font-black">
               6 Languages. <span className="gradient-text">One Engine.</span>
@@ -840,6 +897,7 @@ export default function Home() {
       <section id="metrics" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Proof Points</div>
             <div className="section-tag mb-6">Verified Performance</div>
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Real results. <span className="gradient-text">Real data.</span>
@@ -1093,6 +1151,7 @@ export default function Home() {
       <section id="streams" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Amplification</div>
             <div className="section-tag mb-6">Content Highlights</div>
             <h2 className="text-4xl md:text-5xl font-black">
               Watch the <span className="gradient-text">Highlights</span>
@@ -1155,6 +1214,7 @@ export default function Home() {
       <section id="streamers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">The Talent</div>
             <div className="section-tag mb-6">The Team</div>
             <h2 className="text-4xl md:text-5xl font-black mb-8">
               Meet the <span className="gradient-text">Streamers</span>
@@ -1217,6 +1277,7 @@ export default function Home() {
       <section id="influencers" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">The Talent</div>
             <div className="section-tag mb-6">Network</div>
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               1,000+ <span className="gradient-text">Influencers</span>
@@ -1276,10 +1337,116 @@ export default function Home() {
 
       <div className="divider-line" />
 
+      {/* ── CORE PRODUCT ── */}
+      <section id="product" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 3 · Core Product</div>
+            <div className="section-tag mb-6">Stream Architecture</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Every stream follows a <span className="gradient-text">proven format.</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              6 structured segments per stream — designed to maximise entertainment, trust, retention, and brand presence.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+            {[
+              { num: 1, color: "#00C6FF",  title: "Intro Segment",       desc: "10-minute opening with brand introduction and audience warm-up. Sets the tone, context, and 1WIN presence from the very start." },
+              { num: 2, color: "#53fc18",  title: "Subscriber Guest",     desc: "A selected subscriber joins live, plays with a real balance, and keeps their winnings — creating authentic player stories on stream." },
+              { num: 3, color: "#a78bfa",  title: "Influencer Guest",     desc: "An external creator joins and brings their own audience into the stream. Incremental reach and added social credibility." },
+              { num: 4, color: "#f59e0b",  title: "Gambling Race",        desc: "20–30 minutes of high-energy competitive play with viral moments designed to be clipped and shared across social platforms." },
+              { num: 5, color: "#ff4444",  title: "Giveaway System",      desc: "Minimum 20 giveaways per stream at $20–$100 each. Drives participation, chat activity, and creates conversion opportunities." },
+              { num: 6, color: "#00C6FF",  title: "Brand Integration",    desc: "Recurring 1WIN mentions approximately every 10 minutes throughout the full stream. Consistent, non-intrusive brand presence." },
+            ].map((seg) => (
+              <FadeIn key={seg.num}>
+                <TiltCard>
+                  <div className="p-6 rounded-2xl h-full" style={{ background: `${seg.color}08`, border: `1px solid ${seg.color}20` }}>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black flex-shrink-0"
+                        style={{ background: `${seg.color}18`, color: seg.color }}
+                      >
+                        {seg.num}
+                      </div>
+                      <h3 className="font-bold text-sm" style={{ color: seg.color }}>{seg.title}</h3>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{seg.desc}</p>
+                  </div>
+                </TiltCard>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Entertainment Layer */}
+          <div className="rounded-3xl p-8" style={{ background: "linear-gradient(135deg, rgba(245,158,11,0.06) 0%, rgba(139,92,246,0.04) 100%)", border: "1px solid rgba(245,158,11,0.15)" }}>
+            <div className="text-center mb-8">
+              <div className="text-xs font-mono uppercase tracking-widest mb-2 opacity-50">Entertainment Layer</div>
+              <h3 className="text-xl font-black">Gambling Events</h3>
+              <p className="text-sm text-muted-foreground mt-2 max-w-lg mx-auto">Daniel's Stream House turns ordinary streams into competitive entertainment. Event formats create urgency, memorable sessions, and moments that spread across chat and social platforms.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { icon: "🏆", title: "Bonus Unit Races",      desc: "Competitive bonus rounds that keep viewers watching to the very end" },
+                { icon: "⚖️", title: "Balance Competitions", desc: "Live balance battles between streamers or subscriber guests" },
+                { icon: "💥", title: "High-Stake Battles",   desc: "Dramatic high-wager moments designed for social sharing" },
+                { icon: "👥", title: "Influencer Matchups",  desc: "Cross-creator challenges that merge audiences and drive registrations" },
+              ].map((event) => (
+                <div key={event.title} className="text-center p-4 rounded-2xl" style={{ background: "rgba(245,158,11,0.05)", border: "1px solid rgba(245,158,11,0.1)" }}>
+                  <div className="text-3xl mb-2">{event.icon}</div>
+                  <div className="font-bold text-sm mb-1">{event.title}</div>
+                  <div className="text-xs text-muted-foreground">{event.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Traffic Sources */}
+          <div className="mt-12">
+            <div className="text-center mb-10">
+              <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 4 · Acquisition</div>
+              <div className="section-tag mb-6 mx-auto w-fit">Traffic Sources</div>
+              <h3 className="text-2xl md:text-3xl font-black mb-3">
+                Audience growth across <span className="gradient-text">4 channels.</span>
+              </h3>
+              <p className="text-muted-foreground max-w-xl mx-auto text-sm">
+                Audience growth doesn't rely on one platform. The model combines owned, earned, and partner-driven traffic to improve resilience and scalability.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                { icon: "🎮", color: "#53fc18",  title: "Kick Platform",          sub: "Owned",          desc: "Native live discovery and subscriber growth. Our primary live distribution channel with direct community features and monetisation." },
+                { icon: "💬", color: "#5865F2",  title: "Discord Community",      sub: "Owned",          desc: "2,500+ member community for direct retention, activation, and event promotion. An engaged owned audience that drives repeat viewing." },
+                { icon: "🤝", color: "#a78bfa",  title: "Influencer Audiences",   sub: "Earned",         desc: "Incremental reach through guest appearances and collaborations. Each influencer guest brings their existing audience into the stream." },
+                { icon: "🎬", color: "#ff4444",  title: "Clip Distribution",       sub: "Partner-driven", desc: "100+ clips per month across TikTok, YouTube Shorts, and X. Continuous top-of-funnel awareness and organic discovery beyond live sessions." },
+              ].map((source) => (
+                <FadeIn key={source.title}>
+                  <div className="p-6 rounded-2xl h-full flex gap-5" style={{ background: `${source.color}06`, border: `1px solid ${source.color}18` }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl" style={{ background: `${source.color}15` }}>
+                      {source.icon}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-bold text-base">{source.title}</h3>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: `${source.color}15`, color: source.color }}>{source.sub}</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{source.desc}</p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
       {/* ── COMMERCIAL ── */}
       <section id="commercial" className="py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Commercials</div>
             <div className="section-tag mb-6">Partnership Offer</div>
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Commercial <span className="gradient-text">Packages</span>
@@ -1427,6 +1594,95 @@ export default function Home() {
 
       <div className="divider-line" />
 
+      {/* ── IMPACT ── */}
+      <section id="impact" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Expected Outcome */}
+          <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Impact</div>
+            <div className="section-tag mb-6">Expected Outcome</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              What 1win <span className="gradient-text">actually gets.</span>
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4 mb-6">
+            {[
+              { icon: "⚡", color: "#f59e0b", title: "Hype",       desc: "Attention-grabbing live moments and event energy that generate clips, social sharing, and viral momentum around every session." },
+              { icon: "👁️", color: "#00C6FF", title: "Visibility",  desc: "Repeated brand exposure across live streams and short-form channels week after week — no dead periods, no gaps in coverage." },
+              { icon: "💬", color: "#a78bfa", title: "Engagement",  desc: "Interactive formats that keep audiences active — giveaways, races, subscriber participation, and influencer matchups every session." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full text-center" style={{ background: `${item.color}08`, border: `1px solid ${item.color}20` }}>
+                  <div className="text-4xl mb-4">{item.icon}</div>
+                  <h3 className="font-bold text-lg mb-3" style={{ color: item.color }}>{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-2 gap-4 mb-20">
+            {[
+              { icon: "💰", color: "#53fc18", title: "FTDs",            desc: "First-time deposit generation through conversion-focused content. Every stream segment is designed to move viewers toward registration and deposit." },
+              { icon: "🔄", color: "#00C6FF", title: "Repeat Activity", desc: "Ongoing player return driven by community and cadence. Discord events, regular sessions, and subscriber guest formats create habitual return visits." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: `${item.color}08`, border: `1px solid ${item.color}20` }}>
+                  <div className="flex items-start gap-4">
+                    <div className="text-3xl">{item.icon}</div>
+                    <div>
+                      <h3 className="font-bold text-base mb-2" style={{ color: item.color }}>{item.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Differentiation */}
+          <div className="text-center mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Differentiation</div>
+            <div className="section-tag mb-6 mx-auto w-fit">Why This Is Different</div>
+            <h3 className="text-2xl md:text-3xl font-black mb-3">
+              Not a media buy. A <span className="gradient-text">system.</span>
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4 mb-16">
+            {[
+              { not: "A single streamer",           but: "A full-scale content + acquisition system with 8 contracted streamers across 6 GEOs" },
+              { not: "A one-time campaign",          but: "Built with recurring formats, multi-language reach, event mechanics, and social distribution" },
+              { not: "A short burst of visibility", but: "Sustained, measurable brand presence with commercial intent and player acquisition at its core" },
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 80}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                  <div className="mb-4 pb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                    <div className="text-xs text-muted-foreground mb-1">Not this:</div>
+                    <div className="text-sm font-semibold line-through opacity-40">{item.not}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs mb-1" style={{ color: "#00C6FF" }}>But this:</div>
+                    <div className="text-sm font-bold gradient-text">{item.but}</div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Brand Positioning */}
+          <div className="rounded-3xl p-10 text-center" style={{ background: "linear-gradient(135deg, rgba(0,198,255,0.06) 0%, rgba(139,92,246,0.04) 100%)", border: "1px solid rgba(0,198,255,0.15)" }}>
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Brand Positioning</div>
+            <h3 className="text-2xl md:text-3xl font-black mb-6 max-w-3xl mx-auto">
+              Daniel's House should be evaluated as <span className="gradient-text">infrastructure</span> — not just a media buy.
+            </h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed text-sm">
+              A coordinated content network capable of delivering visibility, engagement, and acquisition at scale. One partnership. Six language markets. Measurable player activity — every month.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
       {/* ── CONTACT ── */}
       <section id="contact" className="py-28 px-6">
         <div className="max-w-3xl mx-auto text-center">
@@ -1440,16 +1696,21 @@ export default function Home() {
           <h2 className="text-4xl md:text-5xl font-black mb-4">
             Let's build something <span className="gradient-text">together</span>
           </h2>
-          <p className="text-muted-foreground mb-10 leading-relaxed max-w-lg mx-auto">
-            Reach out directly to discuss the partnership structure that fits your goals.
+          <p className="text-muted-foreground mb-6 leading-relaxed max-w-lg mx-auto">
+            Available to discuss partnership structure, launch planning, exclusivity scope, and performance expectations.
           </p>
-          <a
-            href="mailto:partnerships@danielshouse.com"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:opacity-90"
-            style={{ background: "linear-gradient(135deg, #00C6FF, #0072FF)", color: "white" }}
-          >
-            Get in Touch <ExternalLink className="w-4 h-4" />
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center mb-6">
+            <a
+              href="https://t.me/Just_Rick_Studio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:opacity-90"
+              style={{ background: "linear-gradient(135deg, #00C6FF, #0072FF)", color: "white" }}
+            >
+              Telegram: @Just_Rick_Studio <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+          <p className="text-xs text-muted-foreground">Direct contact · Fastest response via Telegram</p>
         </div>
       </section>
 
