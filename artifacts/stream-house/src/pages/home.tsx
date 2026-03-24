@@ -386,9 +386,9 @@ const streamers = [
     name: "Manny Fresh",
     age: 25,
     description: "Adrenaline, bikes, and travel. Brought American culture to Italy. One solo track hit 100M+ views. Owns his own clothing brand.",
-    instagram: "https://www.instagram.com/manny_fresh",
+    instagram: "https://www.instagram.com/manny_fressh",
     kick: "mannyfreshh",
-    flag: "🇺🇸",
+    flag: "🇨🇭",
     market: "English / Italian",
     stats: [
       { label: "Track Views", value: "100M+" },
@@ -458,15 +458,15 @@ const influencers = [
   {
     name: "Allin",
     description: "Former esports athlete turned full-time influencer. Creates viral funny videos across all social media platforms with a large, highly engaged adult audience.",
-    instagram: "https://www.instagram.com/allin.az",
+    instagram: "https://www.instagram.com/allin.haz",
     kick: "allinaz",
-    flag: "🌍",
-    market: "Multi-GEO",
+    flag: "🇦🇿",
+    market: "Azerbaijani / CIS",
     isStreamer: true,
     stats: [
       { label: "Niche", value: "Viral & Comedy" },
       { label: "Background", value: "Ex-Esports Pro" },
-      { label: "Market", value: "Multi-GEO" },
+      { label: "Market", value: "Azerbaijani GEO" },
     ],
   },
   {
@@ -552,12 +552,12 @@ const languages = [
 
 const videos = [
   { kick: "juanmacastilloo", youtubeId: "saXdMi-_l3g",  name: "Juanma Castillo", flag: "🇪🇸", market: "Spanish" },
-  { kick: "mannyfreshh",     youtubeId: "QYodnEBnB64",  name: "Manny Fresh",     flag: "🇺🇸", market: "English / Italian" },
+  { kick: "mannyfreshh",     youtubeId: "QYodnEBnB64",  name: "Manny Fresh",     flag: "🇨🇭", market: "English / Italian" },
   { kick: "christianurena",  youtubeId: "P7eW6OQ7ROc",  name: "Christian Urena", flag: "🇪🇸", market: "Spanish" },
   { kick: "yayasillaah",     youtubeId: "Wdizws83Hurs", name: "Yaya Sillaah",    flag: "🌍",  market: "Multi-GEO" },
   { kick: "maicamelo",       youtubeId: "HkQ-HXLrNcU",  name: "Mai Camelo",      flag: "🇧🇷", market: "Portuguese" },
   { kick: "lux27",           youtubeId: "oVJEqC6fxlY",  name: "Lux",             flag: "🇷🇸", market: "European" },
-  { kick: "allinaz",         youtubeId: "OzBXIsYXGZo",  name: "Allin",           flag: "🌍",  market: "Multi-GEO" },
+  { kick: "allinaz",         youtubeId: "OzBXIsYXGZo",  name: "Allin",           flag: "🇦🇿",  market: "Azerbaijani" },
   { kick: "feraru17cm",      youtubeId: "J6lf8XCqjBlg", name: "Feraru",          flag: "🇷🇴", market: "Romanian" },
 ];
 
@@ -642,7 +642,7 @@ function StreamCard({ channel, youtubeId, name, flag, market }: { channel: strin
 }
 
 const NAV_SECTIONS = ["metrics", "about", "coverage", "streams", "streamers", "influencers", "product", "commercial", "impact"];
-const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Multi-GEO", "Romanian"];
+const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Azerbaijani / CIS", "Multi-GEO", "Romanian"];
 
 export default function Home() {
   const activeSection = useActiveSection(NAV_SECTIONS);
