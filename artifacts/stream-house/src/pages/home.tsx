@@ -587,7 +587,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <img src="/1win-logo.png" alt="1win" className="h-10 w-auto object-contain" />
             <span className="gradient-text-gold font-bold text-base mx-1">×</span>
-            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-9 w-auto object-contain" />
+            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-14 w-auto object-contain" />
           </div>
 
           <div className="hidden md:flex items-center gap-7 text-sm">
@@ -671,7 +671,7 @@ export default function Home() {
               src="/daniel-logo.png"
               alt="Daniel's Stream House"
               className="object-contain drop-shadow-2xl flex-shrink-0"
-              style={{ height: "clamp(60px, 13vw, 128px)", maxWidth: "38%" }}
+              style={{ height: "clamp(80px, 18vw, 170px)", maxWidth: "42%" }}
             />
           </div>
 
@@ -1690,7 +1690,7 @@ export default function Home() {
           <div className="flex items-center justify-center gap-5 mb-10">
             <img src="/1win-logo.png" alt="1win" className="h-16 w-auto object-contain" />
             <span className="gradient-text-gold text-3xl font-black">×</span>
-            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-16 w-auto object-contain" />
+            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-24 w-auto object-contain" />
           </div>
 
           <h2 className="text-4xl md:text-5xl font-black mb-4">
@@ -1720,7 +1720,7 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <img src="/1win-logo.png" alt="1win" className="h-7 w-auto object-contain" />
             <span className="gradient-text-gold font-bold">×</span>
-            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-7 w-auto object-contain" />
+            <img src="/daniel-logo.png" alt="Daniel's Stream House" className="h-10 w-auto object-contain" />
           </div>
           <span>© 2025 Just Rick Studio LTD. All rights reserved.</span>
         </div>
