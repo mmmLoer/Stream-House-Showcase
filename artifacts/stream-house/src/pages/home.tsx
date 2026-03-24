@@ -1,6 +1,81 @@
 import { useState, useEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import { Play, Globe, Users, Video, ExternalLink, ChevronRight } from "lucide-react";
 
+/* ── Section Indicator (fading top label) ── */
+const SECTION_LABELS: Record<string, string> = {
+  metrics:    "Proof Points",
+  about:      "About",
+  coverage:   "Language Coverage",
+  streams:    "Content Highlights",
+  streamers:  "Streamers",
+  influencers:"Influencers",
+  product:    "Core Product",
+  commercial: "Commercial Packages",
+  impact:     "Expected Impact",
+  contact:    "Contact",
+};
+
+function SectionIndicator() {
+  const [label, setLabel]       = useState("");
+  const [visible, setVisible]   = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const ids = Object.keys(SECTION_LABELS);
+    const observers: IntersectionObserver[] = [];
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setLabel(SECTION_LABELS[id]);
+            setVisible(true);
+            if (timerRef.current) clearTimeout(timerRef.current);
+            timerRef.current = setTimeout(() => setVisible(false), 1800);
+          }
+        },
+        { threshold: 0.18 }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => {
+      observers.forEach(o => o.disconnect());
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  return (
+    <div
+      className="fixed left-0 right-0 z-40 flex justify-center pointer-events-none"
+      style={{ top: "80px" }}
+    >
+      <div
+        style={{
+          transition: "opacity 0.5s ease, transform 0.5s ease",
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0)" : "translateY(-8px)",
+          background: "rgba(0,10,30,0.72)",
+          backdropFilter: "blur(12px)",
+          border: "1px solid rgba(0,198,255,0.18)",
+          borderRadius: "999px",
+          padding: "5px 18px",
+          fontSize: "11px",
+          fontWeight: 700,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: "#00C6FF",
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+}
+
 /* ── Cursor Glow Spotlight ── */
 function CursorGlow() {
   const [pos, setPos] = useState({ x: -1000, y: -1000 });
@@ -566,7 +641,7 @@ function StreamCard({ channel, youtubeId, name, flag, market }: { channel: strin
   );
 }
 
-const NAV_SECTIONS = ["about", "coverage", "metrics", "streams", "streamers", "influencers", "product", "commercial", "impact"];
+const NAV_SECTIONS = ["metrics", "about", "coverage", "streams", "streamers", "influencers", "product", "commercial", "impact"];
 const ALL_MARKETS = ["All", "Spanish", "English / Italian", "Portuguese", "European", "Multi-GEO", "Romanian"];
 
 export default function Home() {
@@ -579,6 +654,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
       <CursorGlow />
+      <SectionIndicator />
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/75">
@@ -728,166 +804,6 @@ export default function Home() {
           >
             Scroll to explore <ChevronRight className="w-4 h-4" />
           </a>
-        </div>
-      </section>
-
-      <div className="divider-line" />
-
-      {/* ── MARKET GAP ── */}
-      <section className="py-28 px-6" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(255,68,68,0.02) 50%, transparent 100%)" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 1 · Market Gap</div>
-            <div className="section-tag mb-6">The Problem</div>
-            <h2 className="text-4xl md:text-5xl font-black mb-4">
-              Most streamers deliver views,<br /><span style={{ color: "#ff6666" }}>not players.</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              The casino streaming market still lacks the fundamentals needed for reliable, scalable growth.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-            {[
-              { title: "No multi-GEO coverage", desc: "Most operators rely on single-language streamers with limited geographic reach." },
-              { title: "No structured content", desc: "Unplanned streams with no defined flow, format, or audience retention mechanics." },
-              { title: "No event-driven engagement", desc: "No recurring events to create anticipation and habitual repeat-viewing behaviour." },
-              { title: "No acquisition system", desc: "Views are delivered but not converted into measurable depositing player activity." },
-            ].map((item) => (
-              <FadeIn key={item.title}>
-                <div className="p-6 rounded-2xl h-full" style={{ background: "rgba(255,68,68,0.04)", border: "1px solid rgba(255,68,68,0.12)" }}>
-                  <div className="w-6 h-6 rounded-full mb-4 flex items-center justify-center text-xs font-black" style={{ background: "rgba(255,68,68,0.15)", color: "#ff6666" }}>✕</div>
-                  <h3 className="font-bold text-sm mb-2">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-
-          <div className="text-center mb-10">
-            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Answer</div>
-            <h3 className="text-2xl md:text-3xl font-black mb-2">Daniel's Stream House is the solution.</h3>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { icon: "🌍", color: "#00C6FF", title: "Multi-language coverage", desc: "Localised reach across key markets through native-language hosts." },
-              { icon: "📅", color: "#53fc18", title: "Event-driven streams", desc: "Recurring formats designed to create anticipation and repeat viewing." },
-              { icon: "🤝", color: "#a78bfa", title: "Influencer integrations", desc: "Guest creators bring fresh audiences and social credibility." },
-              { icon: "🎯", color: "#f59e0b", title: "Acquisition focus", desc: "Content built to convert attention into measurable player activity." },
-            ].map((item) => (
-              <FadeIn key={item.title}>
-                <div className="p-6 rounded-2xl h-full" style={{ background: `${item.color}09`, border: `1px solid ${item.color}22` }}>
-                  <div className="text-2xl mb-3">{item.icon}</div>
-                  <h3 className="font-bold text-sm mb-2" style={{ color: item.color }}>{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="divider-line" />
-
-      {/* ── ABOUT ── */}
-      <section id="about" className="py-28 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
-              <div className="section-tag mb-6">Overview</div>
-              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">
-                One studio. Six languages.<br />
-                <span className="gradient-text">Global reach.</span>
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-8">
-                Daniel's Stream House operates as a unified multi-language casino content network — a single channel running contracted talent across the major European and international markets that matter most.
-              </p>
-              <div className="space-y-3">
-                {[
-                  "8 in-house contracted streamers",
-                  "Consistent multi-GEO coverage",
-                  "Structured, event-driven content formats",
-                  "1,000+ influencer guest network",
-                  "2,500+ owned Discord community",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-                    <span className="text-sm text-muted-foreground">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                {
-                  icon: Globe,
-                  title: "Multi-Language",
-                  desc: "Localized reach through native-language hosts across 6 GEOs",
-                  color: "rgba(0,198,255,0.1)",
-                  border: "rgba(0,198,255,0.2)",
-                },
-                {
-                  icon: Video,
-                  title: "Live Streaming",
-                  desc: "Event-driven formats that create anticipation and repeat viewing",
-                  color: "rgba(83,252,24,0.06)",
-                  border: "rgba(83,252,24,0.15)",
-                },
-                {
-                  icon: Users,
-                  title: "Influencer Network",
-                  desc: "Guest creators bring fresh audiences and social credibility",
-                  color: "rgba(139,92,246,0.08)",
-                  border: "rgba(139,92,246,0.2)",
-                },
-                {
-                  icon: Globe,
-                  title: "Owned Community",
-                  desc: "2,500+ member Discord for retention and activation",
-                  color: "rgba(234,179,8,0.06)",
-                  border: "rgba(234,179,8,0.15)",
-                },
-              ].map(({ icon: Icon, title, desc, color, border }) => (
-                <div
-                  key={title}
-                  className="p-5 rounded-2xl card-hover"
-                  style={{ background: color, border: `1px solid ${border}` }}
-                >
-                  <Icon className="w-5 h-5 text-muted-foreground mb-3" />
-                  <h3 className="font-bold text-sm mb-2">{title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider-line" />
-
-      {/* ── COVERAGE ── */}
-      <section id="coverage" className="py-28 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
-            <div className="section-tag mb-6">Language Coverage</div>
-            <h2 className="text-4xl md:text-5xl font-black">
-              6 Languages. <span className="gradient-text">One Engine.</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {languages.map((lang) => (
-              <div
-                key={lang.name}
-                className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover text-center"
-              >
-                <div className="text-4xl mb-3">{lang.flag}</div>
-                <h3 className="font-bold text-base mb-1">{lang.name}</h3>
-                <p className="text-xs text-muted-foreground">{lang.note}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1146,6 +1062,166 @@ export default function Home() {
       </section>
 
       <div className="divider-line" />
+
+            <div className="divider-line" />
+
+      {/* ── MARKET GAP ── */}
+      <section className="py-28 px-6" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(255,68,68,0.02) 50%, transparent 100%)" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 1 · Market Gap</div>
+            <div className="section-tag mb-6">The Problem</div>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Most streamers deliver views,<br /><span style={{ color: "#ff6666" }}>not players.</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              The casino streaming market still lacks the fundamentals needed for reliable, scalable growth.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+            {[
+              { title: "No multi-GEO coverage", desc: "Most operators rely on single-language streamers with limited geographic reach." },
+              { title: "No structured content", desc: "Unplanned streams with no defined flow, format, or audience retention mechanics." },
+              { title: "No event-driven engagement", desc: "No recurring events to create anticipation and habitual repeat-viewing behaviour." },
+              { title: "No acquisition system", desc: "Views are delivered but not converted into measurable depositing player activity." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: "rgba(255,68,68,0.04)", border: "1px solid rgba(255,68,68,0.12)" }}>
+                  <div className="w-6 h-6 rounded-full mb-4 flex items-center justify-center text-xs font-black" style={{ background: "rgba(255,68,68,0.15)", color: "#ff6666" }}>✕</div>
+                  <h3 className="font-bold text-sm mb-2">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          <div className="text-center mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Answer</div>
+            <h3 className="text-2xl md:text-3xl font-black mb-2">Daniel's Stream House is the solution.</h3>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: "🌍", color: "#00C6FF", title: "Multi-language coverage", desc: "Localised reach across key markets through native-language hosts." },
+              { icon: "📅", color: "#53fc18", title: "Event-driven streams", desc: "Recurring formats designed to create anticipation and repeat viewing." },
+              { icon: "🤝", color: "#a78bfa", title: "Influencer integrations", desc: "Guest creators bring fresh audiences and social credibility." },
+              { icon: "🎯", color: "#f59e0b", title: "Acquisition focus", desc: "Content built to convert attention into measurable player activity." },
+            ].map((item) => (
+              <FadeIn key={item.title}>
+                <div className="p-6 rounded-2xl h-full" style={{ background: `${item.color}09`, border: `1px solid ${item.color}22` }}>
+                  <div className="text-2xl mb-3">{item.icon}</div>
+                  <h3 className="font-bold text-sm mb-2" style={{ color: item.color }}>{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
+      {/* ── ABOUT ── */}
+      <section id="about" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
+              <div className="section-tag mb-6">Overview</div>
+              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                One studio. Six languages.<br />
+                <span className="gradient-text">Global reach.</span>
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                Daniel's Stream House operates as a unified multi-language casino content network — a single channel running contracted talent across the major European and international markets that matter most.
+              </p>
+              <div className="space-y-3">
+                {[
+                  "8 in-house contracted streamers",
+                  "Consistent multi-GEO coverage",
+                  "Structured, event-driven content formats",
+                  "1,000+ influencer guest network",
+                  "2,500+ owned Discord community",
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
+                    <span className="text-sm text-muted-foreground">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                {
+                  icon: Globe,
+                  title: "Multi-Language",
+                  desc: "Localized reach through native-language hosts across 6 GEOs",
+                  color: "rgba(0,198,255,0.1)",
+                  border: "rgba(0,198,255,0.2)",
+                },
+                {
+                  icon: Video,
+                  title: "Live Streaming",
+                  desc: "Event-driven formats that create anticipation and repeat viewing",
+                  color: "rgba(83,252,24,0.06)",
+                  border: "rgba(83,252,24,0.15)",
+                },
+                {
+                  icon: Users,
+                  title: "Influencer Network",
+                  desc: "Guest creators bring fresh audiences and social credibility",
+                  color: "rgba(139,92,246,0.08)",
+                  border: "rgba(139,92,246,0.2)",
+                },
+                {
+                  icon: Globe,
+                  title: "Owned Community",
+                  desc: "2,500+ member Discord for retention and activation",
+                  color: "rgba(234,179,8,0.06)",
+                  border: "rgba(234,179,8,0.15)",
+                },
+              ].map(({ icon: Icon, title, desc, color, border }) => (
+                <div
+                  key={title}
+                  className="p-5 rounded-2xl card-hover"
+                  style={{ background: color, border: `1px solid ${border}` }}
+                >
+                  <Icon className="w-5 h-5 text-muted-foreground mb-3" />
+                  <h3 className="font-bold text-sm mb-2">{title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-line" />
+
+      {/* ── COVERAGE ── */}
+      <section id="coverage" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3 opacity-50">Chapter 2 · Footprint</div>
+            <div className="section-tag mb-6">Language Coverage</div>
+            <h2 className="text-4xl md:text-5xl font-black">
+              6 Languages. <span className="gradient-text">One Engine.</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {languages.map((lang) => (
+              <div
+                key={lang.name}
+                className="p-6 rounded-2xl bg-card/60 border border-white/6 card-hover text-center"
+              >
+                <div className="text-4xl mb-3">{lang.flag}</div>
+                <h3 className="font-bold text-base mb-1">{lang.name}</h3>
+                <p className="text-xs text-muted-foreground">{lang.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── STREAMS (middle of page) ── */}
       <section id="streams" className="py-28 px-6">
