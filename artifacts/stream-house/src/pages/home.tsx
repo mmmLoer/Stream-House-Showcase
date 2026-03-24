@@ -913,10 +913,10 @@ export default function Home() {
           {/* Top KPIs — 4 cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {[
-              { value: "€688K", animated: true, target: 688, prefix: "€", suffix: "K", label: "Total Deposits", sub: "30-day period", color: "#00C6FF" },
-              { value: "74.7%", animated: false, target: 0, prefix: "", suffix: "", label: "Peak Conv. Rate", sub: "Regs ÷ unique visitors", color: "#a78bfa" },
-              { value: "536", animated: true, target: 536, prefix: "", suffix: "", label: "Peak FTDs", sub: "First-time depositors, single campaign", color: "#53fc18" },
-              { value: "92", animated: true, target: 92, prefix: "", suffix: "", label: "Campaigns Tracked", sub: "Active period", color: "#f59e0b" },
+              { value: "€424K", animated: true, target: 424, prefix: "€", suffix: "K", label: "Total Deposits", sub: "30-day period · Feb 22 – Mar 23", color: "#00C6FF" },
+              { value: "1,905", animated: true, target: 1905, prefix: "", suffix: "", label: "Total FTDs", sub: "First-time depositors", color: "#53fc18" },
+              { value: "31.06%", animated: false, target: 0, prefix: "", suffix: "", label: "Conversion Rate", sub: "Unique visitors → FTD", color: "#a78bfa" },
+              { value: "216.9%", animated: false, target: 0, prefix: "", suffix: "", label: "ROI", sub: "Return on investment", color: "#f59e0b" },
             ].map(({ value, animated, target, prefix, suffix, label, sub, color }) => (
               <FadeIn key={label}>
                 <TiltCard>
@@ -943,9 +943,9 @@ export default function Home() {
           {/* Secondary KPIs — 3 wide cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             {[
-              { value: "€141.98", label: "Highest Avg. Deposit", sub: "Per player, Campaign #50795", color: "#f59e0b" },
-              { value: "49% / 71%", label: "Player Retention", sub: "2nd-deposit rate / 3rd-deposit rate", color: "#a78bfa" },
-              { value: "€54,438", label: "Top Campaign Deposits", sub: "74.7% CR · 387 FTDs · Campaign #50794", color: "#00C6FF" },
+              { value: "€292,845", label: "NGR", sub: "Net Gaming Revenue · 30-day period", color: "#f59e0b" },
+              { value: "59.51%", label: "3rd Deposit Rate", sub: "385 of 647 2nd-depositors returned", color: "#a78bfa" },
+              { value: "€70.21", label: "eCPA", sub: "Effective cost per acquisition · 1,860 qFTDs", color: "#00C6FF" },
             ].map(({ value, label, sub, color }) => (
               <FadeIn key={label}>
                 <TiltCard>
@@ -1012,7 +1012,7 @@ export default function Home() {
                             <span className="text-xs text-muted-foreground">All campaigns · Feb 22 – Mar 23, 2026</span>
                           </td>
                           <td style={{ padding: "14px 14px", whiteSpace: "nowrap" }}>
-                            <span className="font-black text-lg gradient-text">€688,887</span>
+                            <span className="font-black text-lg gradient-text">€423,843</span>
                           </td>
                           <td colSpan={2} style={{ padding: "14px 14px" }} />
                         </tr>
@@ -1065,7 +1065,7 @@ export default function Home() {
                             <span className="text-xs text-muted-foreground">—</span>
                           </td>
                           <td style={{ padding: "12px 8px", whiteSpace: "nowrap" }}>
-                            <span className="font-black text-base gradient-text">€688,887</span>
+                            <span className="font-black text-base gradient-text">€423,843</span>
                           </td>
                         </tr>
                         {/* ── Breakdown rows ── */}
